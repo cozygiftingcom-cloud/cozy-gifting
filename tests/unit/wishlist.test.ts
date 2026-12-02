@@ -49,3 +49,30 @@ describe("pathForCollection", () => {
     expect(pathForCollection("some-unlisted-collection")).toBeNull();
   });
 });
+
+describe("shared gift lists", () => {
+  it("round-trips a list through a short share link", async () => {
+    const { decodeSharedList, encodeSharedList } = await import("@/features/wishlist/store");
+    const ids = ["gid://shopify/Product/101", "gid://shopify/Product/202"];
+    expect(encodeSharedList(ids)).toBe("101,202");
+    expect(decodeSharedList("101,202")).toEqual(ids);
+  });
+
+  it("ignores junk, duplicates and anything that isn't a product number", async () => {
+    const { decodeSharedList } = await import("@/features/wishlist/store");
+    expect(decodeSharedList("101,101, <script>,-5,abc,202")).toEqual([
+      "gid://shopify/Product/101",
+      "gid://shopify/Product/202",
+    ]);
+    expect(decodeSharedList(null)).toEqual([]);
+    expect(decodeSharedList(Array.from({ length: 80 }, (_, i) => i + 1).join(","))).toHaveLength(50);
+  });
+
+  it("saving a shared list keeps gifts already saved", async () => {
+    const { wishlist } = await import("@/features/wishlist/store");
+    window.localStorage.clear();
+    wishlist.toggle("gid://shopify/Product/1");
+    wishlist.addMany(["gid://shopify/Product/1", "gid://shopify/Product/2", "bad"]);
+    expect(wishlist.getSnapshot()).toEqual(["gid://shopify/Product/2", "gid://shopify/Product/1"]);
+  });
+});

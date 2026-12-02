@@ -4,8 +4,11 @@ import { SectionHeading } from "@/components/home/section-heading";
 import { Container } from "@/components/layout/container";
 import { Badge, buttonStyles } from "@/components/ui";
 import { ArrowRightIcon } from "@/components/ui/icons";
+import { NewsletterForm } from "@/features/newsletter/newsletter-form";
+import { newsletterEnabled } from "@/features/newsletter/subscribe";
 import { brand } from "@/lib/brand";
-import { categoryTiles, featuredCollections, homeOccasions, seasonalSpotlight } from "@/lib/home-content";
+import { cacheLife } from "next/cache";
+import { categoryTiles, featuredCollections, homeOccasions, spotlightFor } from "@/lib/home-content";
 import { primaryLinks, recipients } from "@/lib/navigation";
 import { cn } from "@/lib/utils/cn";
 
@@ -229,9 +232,13 @@ function ProductShowcase() {
   );
 }
 
-function SeasonalShowcase() {
+/** Changes with the gifting calendar; re-checked every few hours. */
+async function SeasonalShowcase() {
+  "use cache";
+  cacheLife("hours");
+  const seasonalSpotlight = spotlightFor(new Date());
   return (
-    <section aria-labelledby="seasonal-title" className="py-20">
+    <section aria-labelledby="seasonal-title" data-season={seasonalSpotlight.id} className="py-20">
       <Container>
         <div className="text-white-cool relative overflow-hidden rounded-lg bg-[linear-gradient(120deg,#1b56a8,#101c2d_70%)] px-6 py-14 sm:px-12">
           <span
@@ -404,7 +411,7 @@ function Reviews() {
   );
 }
 
-/** Newsletter sign-up. Disabled until email marketing is set up (Phase 9). */
+/** Newsletter sign-up, saved in Shopify. Shows a note instead until the Admin token is set. */
 function Newsletter() {
   return (
     <section aria-labelledby="newsletter-title" className="bg-white-cool py-20">
@@ -415,30 +422,11 @@ function Newsletter() {
           title="Gift ideas, delivered occasionally"
           intro="Seasonal gift guides and new arrivals, without the clutter."
         />
-        <form className="flex flex-col gap-3" aria-describedby="newsletter-note">
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <label htmlFor="newsletter-email" className="sr-only">
-              Email address
-            </label>
-            <input
-              id="newsletter-email"
-              type="email"
-              placeholder="Your email address"
-              disabled
-              className="border-silver bg-bg-elevated h-12 flex-1 rounded-full border px-5 disabled:cursor-not-allowed"
-            />
-            <button
-              type="submit"
-              disabled
-              className={cn(buttonStyles(), "h-12 disabled:cursor-not-allowed disabled:opacity-50")}
-            >
-              Subscribe
-            </button>
-          </div>
-          <p id="newsletter-note" className="text-fg-muted text-sm">
-            Sign-ups open when we launch.
-          </p>
-        </form>
+        {newsletterEnabled() ? (
+          <NewsletterForm />
+        ) : (
+          <p className="text-fg-muted text-sm">Sign-ups open when we launch.</p>
+        )}
       </Container>
     </section>
   );

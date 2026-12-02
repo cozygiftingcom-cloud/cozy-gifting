@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+### Remaining features (in progress)
+
+- Seasonal homepage: the spotlight follows the gifting calendar (Valentine's Day, Halloween, Christmas, New Year)
+  and shows seasonal gifts in between.
+- Shareable gift lists: "Share this list" on the wishlist sends a link; the person who opens it sees the gifts
+  with live prices and can save them all to their own wishlist.
+- Newsletter: sign-ups are saved in Shopify as subscribed customers (tag "newsletter"), ready for Shopify Email.
+  Turns on when the owner adds an Admin API token with only the write_customers permission.
+
 ### Phase 9: Quality assurance (in progress)
 
 - Accessibility scan of every page type and an internal link check now run with the browser tests.

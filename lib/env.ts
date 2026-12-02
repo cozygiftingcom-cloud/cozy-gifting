@@ -16,6 +16,11 @@ const serverEnvSchema = z.object({
     .regex(/^\d{4}-\d{2}$/, "Format: YYYY-MM")
     .default("2026-10"),
   SHOPIFY_STOREFRONT_PRIVATE_TOKEN: z.string().min(1).optional(),
+  /**
+   * Admin API token from a Shopify custom app with only the write_customers scope.
+   * Used solely to record newsletter sign-ups; the newsletter form stays off without it.
+   */
+  SHOPIFY_ADMIN_ACCESS_TOKEN: z.string().min(1).optional(),
   /** Signing key shown in Shopify Admin > Settings > Notifications > Webhooks. */
   SHOPIFY_WEBHOOK_SECRET: z.string().min(1).optional(),
   /** Cloudflare Workers AI (free plan) for the Gift Assistant. Both optional: without them the quiz finder is used. */

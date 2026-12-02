@@ -20,6 +20,7 @@ const pages = [
   "/search?q=candle",
   "/track-order",
   "/wishlist",
+  "/wishlist/shared?items=101,202",
   "/this-page-does-not-exist",
 ];
 

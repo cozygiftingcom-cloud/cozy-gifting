@@ -39,11 +39,72 @@ export const featuredCollections = [
 
 export const homeOccasions = occasions;
 
-/** The seasonal spotlight is edited here; it changes with the calendar. */
-export const seasonalSpotlight = {
-  eyebrow: "The season of giving",
-  title: "Christmas gifting, wrapped in wonder",
-  text: "Gifts for everyone on your list, from stocking fillers to unforgettable surprises.",
-  href: "/occasions/christmas",
-  cta: "Explore Christmas gifts",
+export type SeasonalSpotlight = { eyebrow: string; title: string; text: string; href: string; cta: string };
+
+/**
+ * The gifting calendar. Each season runs from `from` to `to` (month-day, inclusive, may wrap
+ * over New Year). The first match wins; outside every season the general spotlight shows.
+ */
+export const seasons: (SeasonalSpotlight & { id: string; from: string; to: string })[] = [
+  {
+    id: "valentines",
+    from: "01-15",
+    to: "02-14",
+    eyebrow: "Valentine's Day",
+    title: "Love, beautifully wrapped",
+    text: "Romantic gifts for partners, crushes and the people who make your heart full.",
+    href: "/occasions/valentines-day",
+    cta: "Explore Valentine's gifts",
+  },
+  {
+    id: "halloween",
+    from: "10-01",
+    to: "10-31",
+    eyebrow: "Halloween",
+    title: "Treats that beat the tricks",
+    text: "Playful, spooky and sweet gifts for parties, hosts and little monsters.",
+    href: "/occasions/halloween",
+    cta: "Explore Halloween gifts",
+  },
+  {
+    id: "christmas",
+    from: "11-01",
+    to: "12-25",
+    eyebrow: "The season of giving",
+    title: "Christmas gifting, wrapped in wonder",
+    text: "Gifts for everyone on your list, from stocking fillers to unforgettable surprises.",
+    href: "/occasions/christmas",
+    cta: "Explore Christmas gifts",
+  },
+  {
+    id: "new-year",
+    from: "12-26",
+    to: "01-07",
+    eyebrow: "New Year",
+    title: "Start the year with something wonderful",
+    text: "Fresh-start gifts, celebration treats and thank-yous for the year just gone.",
+    href: "/occasions/new-year",
+    cta: "Explore New Year gifts",
+  },
+];
+
+/** Shown between seasons. */
+export const everydaySpotlight: SeasonalSpotlight = {
+  eyebrow: "Seasonal & festival",
+  title: "Celebrate every moment",
+  text: "Gifts for the festivals and celebrations coming up, chosen with care.",
+  href: "/collections/seasonal-festival",
+  cta: "Explore seasonal gifts",
 };
+
+const monthDay = (d: Date) =>
+  `${String(d.getUTCMonth() + 1).padStart(2, "0")}-${String(d.getUTCDate()).padStart(2, "0")}`;
+
+/** The spotlight for a date (UTC). */
+export function spotlightFor(date: Date): SeasonalSpotlight & { id: string } {
+  const today = monthDay(date);
+  const season = seasons.find((s) =>
+    s.from <= s.to ? today >= s.from && today <= s.to : today >= s.from || today <= s.to,
+  );
+  return season ?? { id: "everyday", ...everydaySpotlight };
+}
