@@ -8,13 +8,14 @@
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
   "observability": { "enabled": true },
   "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "cozy-gifting" }],
-  // Cached Shopify data, and cache tags for Shopify webhook refreshes. Wrangler creates both on the
-  // first deploy and remembers them; add their ids here afterwards to pin them.
-  "kv_namespaces": [{ "binding": "NEXT_INC_CACHE_KV" }],
+  // Cached Shopify data, and cache tags for Shopify webhook refreshes. Created on the first staging
+  // deploy (2026-12-02) and pinned here so cache population can find them.
+  "kv_namespaces": [{ "binding": "NEXT_INC_CACHE_KV", "id": "9800b2273bff47f1afee09c4e76982ad" }],
   "d1_databases": [
     {
       "binding": "NEXT_TAG_CACHE_D1",
       "database_name": "cozy-gifting-tags",
+      "database_id": "f113aa32-2464-482f-9d9b-2743be77cee6",
     },
   ],
 }
