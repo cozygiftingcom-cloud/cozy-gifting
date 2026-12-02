@@ -12,7 +12,10 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test --trace off",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "cf:build": "opennextjs-cloudflare build",
+    "cf:preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "cf:deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy"
   },
   "dependencies": {
     "@react-three/fiber": "^9.8.2",
@@ -26,6 +29,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
+    "@opennextjs/cloudflare": "^1.20.17",
     "@playwright/test": "^1.63.0",
     "@tailwindcss/turbopack": "4.3.3",
     "@testing-library/jest-dom": "^8.0.0",
@@ -43,7 +47,8 @@
     "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss": "4.3.3",
     "typescript": "^5",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "wrangler": "^4.163.0"
   },
   "engines": {
     "node": ">=22"

@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Cloudflare Workers (free plan). Built with `npm run cf:build`, previewed with `npm run cf:preview`.
+  "name": "cozy-gifting",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-15",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "observability": { "enabled": true },
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "cozy-gifting" }],
+  // Cached pages. Create with: npx wrangler kv namespace create cozy-gifting-cache
+  "kv_namespaces": [{ "binding": "NEXT_INC_CACHE_KV", "id": "REPLACE_WITH_KV_NAMESPACE_ID" }],
+  // Cache tags for Shopify webhook refreshes. Create with: npx wrangler d1 create cozy-gifting-tags
+  "d1_databases": [
+    {
+      "binding": "NEXT_TAG_CACHE_D1",
+      "database_name": "cozy-gifting-tags",
+      "database_id": "REPLACE_WITH_D1_DATABASE_ID",
+    },
+  ],
+}

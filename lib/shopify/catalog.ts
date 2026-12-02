@@ -1,5 +1,5 @@
 import "server-only";
-import { cacheLife, cacheTag } from "next/cache";
+import { cached } from "@/lib/cache";
 import { ShopifyNotConfiguredError, storefrontFetch } from "@/lib/shopify/client";
 import {
   allProductsQuery,
@@ -57,29 +57,30 @@ export async function fromShopify<T>(read: () => Promise<T>): Promise<CatalogRes
 }
 
 /** Products in a Shopify collection, or every product for the special handle "all". */
-export async function getCollection(
-  handle: string,
-  sort: SortOption = "featured",
-): Promise<CatalogResult<Collection | null>> {
-  "use cache";
-  cacheLife("hours");
-  cacheTag("products", `collection:${handle}`);
-
-  return fromShopify(async () => {
-    if (handle === "all") {
-      const data = await storefrontFetch<{ products: { nodes: ProductCard[] } }>(allProductsQuery, {
-        first: 100,
-        ...productSort[sort],
-      });
-      return { handle: "all", title: "All gifts", description: "", products: data.products.nodes };
-    }
-    const data = await storefrontFetch<{
-      collection: (Omit<Collection, "products"> & { products: { nodes: ProductCard[] } }) | null;
-    }>(collectionQuery, { handle, first: 100, ...collectionSort[sort] });
-    if (!data.collection) return null;
-    return { ...data.collection, products: data.collection.products.nodes };
-  });
-}
+export const getCollection = cached(
+  "getCollection",
+  "hours",
+  async function getCollection(
+    handle: string,
+    sort: SortOption = "featured",
+  ): Promise<CatalogResult<Collection | null>> {
+    return fromShopify(async () => {
+      if (handle === "all") {
+        const data = await storefrontFetch<{ products: { nodes: ProductCard[] } }>(allProductsQuery, {
+          first: 100,
+          ...productSort[sort],
+        });
+        return { handle: "all", title: "All gifts", description: "", products: data.products.nodes };
+      }
+      const data = await storefrontFetch<{
+        collection: (Omit<Collection, "products"> & { products: { nodes: ProductCard[] } }) | null;
+      }>(collectionQuery, { handle, first: 100, ...collectionSort[sort] });
+      if (!data.collection) return null;
+      return { ...data.collection, products: data.collection.products.nodes };
+    });
+  },
+  (handle: string) => ["products", `collection:${handle}`],
+);
 
 type RawModelSource = { url: string; mimeType: string };
 type RawMedia = {
@@ -110,149 +111,156 @@ export function normaliseProduct(raw: RawProduct): Product {
   };
 }
 
-export async function getProduct(handle: string): Promise<CatalogResult<Product | null>> {
-  "use cache";
-  cacheLife("hours");
-  cacheTag("products", `product:${handle}`);
+export const getProduct = cached(
+  "getProduct",
+  "hours",
+  async function getProduct(handle: string): Promise<CatalogResult<Product | null>> {
+    return fromShopify(async () => {
+      const data = await storefrontFetch<{ product: RawProduct | null }>(productQuery, { handle });
+      return data.product ? normaliseProduct(data.product) : null;
+    });
+  },
+  (handle: string) => ["products", `product:${handle}`],
+);
 
-  return fromShopify(async () => {
-    const data = await storefrontFetch<{ product: RawProduct | null }>(productQuery, { handle });
-    return data.product ? normaliseProduct(data.product) : null;
-  });
-}
+export const searchProducts = cached(
+  "searchProducts",
+  "minutes",
+  async function searchProducts(query: string): Promise<CatalogResult<ProductCard[]>> {
+    return fromShopify(async () => {
+      const data = await storefrontFetch<{ search: { nodes: (ProductCard | Record<string, never>)[] } }>(
+        searchQuery,
+        { query, first: 48 },
+      );
+      return data.search.nodes.filter((n): n is ProductCard => "handle" in n);
+    });
+  },
+  () => ["products"],
+);
 
-export async function searchProducts(query: string): Promise<CatalogResult<ProductCard[]>> {
-  "use cache";
-  cacheLife("minutes");
-  cacheTag("products");
-
-  return fromShopify(async () => {
-    const data = await storefrontFetch<{ search: { nodes: (ProductCard | Record<string, never>)[] } }>(
-      searchQuery,
-      { query, first: 48 },
-    );
-    return data.search.nodes.filter((n): n is ProductCard => "handle" in n);
-  });
-}
-
-export async function getSearchSuggestions(query: string): Promise<CatalogResult<SearchSuggestions>> {
-  "use cache";
-  cacheLife("minutes");
-  cacheTag("products");
-
-  return fromShopify(async () => {
-    const data = await storefrontFetch<{
-      predictiveSearch: {
-        queries: { text: string }[];
-        products: ProductCard[];
-        collections: { handle: string; title: string }[];
-      } | null;
-    }>(predictiveSearchQuery, { query, limit: 6 });
-    const result = data.predictiveSearch;
-    return {
-      queries: (result?.queries ?? []).map((q) => q.text).slice(0, 4),
-      products: (result?.products ?? []).slice(0, 6),
-      collections: (result?.collections ?? []).flatMap((c) => {
-        const path = pathForCollection(c.handle);
-        return path ? [{ title: c.title, path }] : [];
-      }),
-    };
-  });
-}
+export const getSearchSuggestions = cached(
+  "getSearchSuggestions",
+  "minutes",
+  async function getSearchSuggestions(query: string): Promise<CatalogResult<SearchSuggestions>> {
+    return fromShopify(async () => {
+      const data = await storefrontFetch<{
+        predictiveSearch: {
+          queries: { text: string }[];
+          products: ProductCard[];
+          collections: { handle: string; title: string }[];
+        } | null;
+      }>(predictiveSearchQuery, { query, limit: 6 });
+      const result = data.predictiveSearch;
+      return {
+        queries: (result?.queries ?? []).map((q) => q.text).slice(0, 4),
+        products: (result?.products ?? []).slice(0, 6),
+        collections: (result?.collections ?? []).flatMap((c) => {
+          const path = pathForCollection(c.handle);
+          return path ? [{ title: c.title, path }] : [];
+        }),
+      };
+    });
+  },
+  () => ["products"],
+);
 
 /** Current Shopify data for saved products, in the order given. Missing products are dropped. */
-export async function getProductsById(ids: string[]): Promise<CatalogResult<ProductCard[]>> {
-  "use cache";
-  cacheLife("minutes");
-  cacheTag("products");
-
-  return fromShopify(async () => {
-    if (!ids.length) return [];
-    const data = await storefrontFetch<{ nodes: (ProductCard | Record<string, never> | null)[] }>(
-      productsByIdQuery,
-      { ids },
-    );
-    return data.nodes.filter((n): n is ProductCard => !!n && "handle" in n);
-  });
-}
+export const getProductsById = cached(
+  "getProductsById",
+  "minutes",
+  async function getProductsById(ids: string[]): Promise<CatalogResult<ProductCard[]>> {
+    return fromShopify(async () => {
+      if (!ids.length) return [];
+      const data = await storefrontFetch<{ nodes: (ProductCard | Record<string, never> | null)[] }>(
+        productsByIdQuery,
+        { ids },
+      );
+      return data.nodes.filter((n): n is ProductCard => !!n && "handle" in n);
+    });
+  },
+  () => ["products"],
+);
 
 /**
  * Shopify's hosted customer accounts (sign-in by emailed code, orders, tracking, addresses).
  * Shopify serves them at shopify.com/<shop id>/account until a custom account domain is set up.
  */
-export async function getCustomerAccountUrl(): Promise<CatalogResult<string>> {
-  "use cache";
-  cacheLife("days");
-  cacheTag("shop");
-
-  return fromShopify(async () => {
-    const data = await storefrontFetch<{ shop: { id: string } }>(shopIdQuery, {});
-    const id = data.shop.id.split("/").pop();
-    if (!id || !/^\d+$/.test(id)) throw new Error("Unexpected shop id from Shopify");
-    return `https://shopify.com/${id}/account`;
-  });
-}
+export const getCustomerAccountUrl = cached(
+  "getCustomerAccountUrl",
+  "days",
+  async function getCustomerAccountUrl(): Promise<CatalogResult<string>> {
+    return fromShopify(async () => {
+      const data = await storefrontFetch<{ shop: { id: string } }>(shopIdQuery, {});
+      const id = data.shop.id.split("/").pop();
+      if (!id || !/^\d+$/.test(id)) throw new Error("Unexpected shop id from Shopify");
+      return `https://shopify.com/${id}/account`;
+    });
+  },
+  () => ["shop"],
+);
 
 /**
  * Gift Finder results: products in every chosen collection (recipient, occasion) and price band.
  * Only real, available products; nothing is ranked or described by the site itself.
  */
-export async function findGifts(
-  handles: string[],
-  filters: { price: { min: number; max?: number } }[],
-  query: string,
-): Promise<CatalogResult<ProductCard[]>> {
-  "use cache";
-  cacheLife("hours");
-  cacheTag("products", ...handles.map((h) => `collection:${h}`));
-
-  return fromShopify(async () => {
-    const lists = handles.length
-      ? await Promise.all(
-          handles.map(async (handle) => {
-            const data = await storefrontFetch<{ collection: { products: { nodes: ProductCard[] } } | null }>(
-              finderCollectionQuery,
-              { handle, filters },
-            );
-            return data.collection?.products.nodes ?? [];
-          }),
-        )
-      : [
-          (
-            await storefrontFetch<{ products: { nodes: ProductCard[] } }>(finderAllQuery, {
-              query: query || null,
-            })
-          ).products.nodes,
-        ];
-    return intersectById(lists).filter((p) => p.availableForSale);
-  });
-}
-
-export async function getMagazineArticles(): Promise<CatalogResult<ArticleSummary[]>> {
-  "use cache";
-  cacheLife("hours");
-  cacheTag("magazine");
-
-  return fromShopify(async () => {
-    const data = await storefrontFetch<{ blog: { articles: { nodes: ArticleSummary[] } } | null }>(
-      magazineQuery,
-    );
-    return data.blog?.articles.nodes ?? [];
-  });
-}
-
-export async function getArticle(handle: string): Promise<CatalogResult<Article | null>> {
-  "use cache";
-  cacheLife("hours");
-  cacheTag("magazine", `article:${handle}`);
-
-  return fromShopify(async () => {
-    const data = await storefrontFetch<{ blog: { articleByHandle: Article | null } | null }>(articleQuery, {
-      handle,
+export const findGifts = cached(
+  "findGifts",
+  "hours",
+  async function findGifts(
+    handles: string[],
+    filters: { price: { min: number; max?: number } }[],
+    query: string,
+  ): Promise<CatalogResult<ProductCard[]>> {
+    return fromShopify(async () => {
+      const lists = handles.length
+        ? await Promise.all(
+            handles.map(async (handle) => {
+              const data = await storefrontFetch<{
+                collection: { products: { nodes: ProductCard[] } } | null;
+              }>(finderCollectionQuery, { handle, filters });
+              return data.collection?.products.nodes ?? [];
+            }),
+          )
+        : [
+            (
+              await storefrontFetch<{ products: { nodes: ProductCard[] } }>(finderAllQuery, {
+                query: query || null,
+              })
+            ).products.nodes,
+          ];
+      return intersectById(lists).filter((p) => p.availableForSale);
     });
-    return data.blog?.articleByHandle ?? null;
-  });
-}
+  },
+  (handles: string[]) => ["products", ...handles.map((h) => `collection:${h}`)],
+);
+
+export const getMagazineArticles = cached(
+  "getMagazineArticles",
+  "hours",
+  async function getMagazineArticles(): Promise<CatalogResult<ArticleSummary[]>> {
+    return fromShopify(async () => {
+      const data = await storefrontFetch<{ blog: { articles: { nodes: ArticleSummary[] } } | null }>(
+        magazineQuery,
+      );
+      return data.blog?.articles.nodes ?? [];
+    });
+  },
+  () => ["magazine"],
+);
+
+export const getArticle = cached(
+  "getArticle",
+  "hours",
+  async function getArticle(handle: string): Promise<CatalogResult<Article | null>> {
+    return fromShopify(async () => {
+      const data = await storefrontFetch<{ blog: { articleByHandle: Article | null } | null }>(articleQuery, {
+        handle,
+      });
+      return data.blog?.articleByHandle ?? null;
+    });
+  },
+  (handle: string) => ["magazine", `article:${handle}`],
+);
 
 export type PolicySlug = "privacy" | "terms" | "shipping" | "returns" | "cancellation" | "cookies";
 
@@ -264,18 +272,19 @@ const builtInPolicy: Partial<Record<PolicySlug, string>> = {
 };
 
 /** A policy written in Shopify. Never generated here: legal text must come from the owner. */
-export async function getPolicy(slug: PolicySlug): Promise<CatalogResult<Policy | null>> {
-  "use cache";
-  cacheLife("hours");
-  cacheTag("policies");
-
-  return fromShopify(async () => {
-    const field = builtInPolicy[slug];
-    if (field) {
-      const data = await storefrontFetch<{ shop: Record<string, Policy | null> }>(shopPoliciesQuery);
-      return data.shop[field] ?? null;
-    }
-    const data = await storefrontFetch<{ page: Policy | null }>(pageQuery, { handle: `${slug}-policy` });
-    return data.page;
-  });
-}
+export const getPolicy = cached(
+  "getPolicy",
+  "hours",
+  async function getPolicy(slug: PolicySlug): Promise<CatalogResult<Policy | null>> {
+    return fromShopify(async () => {
+      const field = builtInPolicy[slug];
+      if (field) {
+        const data = await storefrontFetch<{ shop: Record<string, Policy | null> }>(shopPoliciesQuery);
+        return data.shop[field] ?? null;
+      }
+      const data = await storefrontFetch<{ page: Policy | null }>(pageQuery, { handle: `${slug}-policy` });
+      return data.page;
+    });
+  },
+  () => ["policies"],
+);

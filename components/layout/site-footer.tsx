@@ -1,4 +1,3 @@
-import { cacheLife } from "next/cache";
 import Link from "next/link";
 import { Logo } from "@/components/brand/logo";
 import { brand } from "@/lib/brand";
@@ -47,9 +46,7 @@ export function SiteFooter() {
   );
 }
 
-/** Cached so the footer can still be prerendered; refreshes daily. */
-async function CopyrightYear() {
-  "use cache";
-  cacheLife("days");
+/** The year the page was generated; pages are regenerated at least daily. */
+function CopyrightYear() {
   return new Date().getFullYear();
 }

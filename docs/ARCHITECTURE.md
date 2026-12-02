@@ -31,7 +31,8 @@ Server routes (secrets live here) ───► Shopify Admin API (orders, return
 | Date       | Decision                                                                                     | Why                                                                         |
 | ---------- | -------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
 | 2026-12-02 | Headless Next.js storefront over a Shopify theme                                             | The 3D gift-world experience is not practical inside a theme                |
-| 2026-12-02 | Next.js 16 App Router with Cache Components                                                  | Current stable release; static pages by default, streaming for live data    |
+| 2026-12-02 | Next.js 16 App Router; Shopify reads cached with `unstable_cache` (`lib/cache.ts`)           | Cache Components hang on Cloudflare Workers today (OpenNext #1464, #1518)   |
+| 2026-12-02 | Host on Cloudflare Workers (free) with OpenNext                                              | Owner's choice; the free plan allows commercial use, unlike Vercel Hobby    |
 | 2026-12-02 | Tailwind CSS v4 with CSS-variable design tokens (`styles/tokens.css`)                        | One token source for CSS, Tailwind and 3D materials                         |
 | 2026-12-02 | GSAP for scroll/timeline animation; Framer Motion only for small UI transitions              | Avoid two libraries doing the same job                                      |
 | 2026-12-02 | Provisional fonts: Fraunces (display) and Inter (body), self-hosted via `next/font`          | Free, fast, no requests to Google from shoppers; final pick in Phase 2      |
