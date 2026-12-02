@@ -70,7 +70,7 @@ export const footerLinks: { heading: string; links: NavLink[] }[] = [
     links: [
       { label: "Contact & Support", href: "/contact" },
       { label: "Track an Order", href: "/track-order" },
-      { label: "Returns & Refunds", href: "/returns" },
+      { label: "Returns & Refunds", href: "/policies/returns" },
       { label: "FAQ", href: "/faq" },
     ],
   },
@@ -85,7 +85,7 @@ export const footerLinks: { heading: string; links: NavLink[] }[] = [
     heading: "Policies",
     links: [
       { label: "Shipping", href: "/policies/shipping" },
-      { label: "Returns", href: "/policies/returns" },
+      { label: "Returns & Refunds", href: "/policies/returns" },
       { label: "Cancellation", href: "/policies/cancellation" },
       { label: "Privacy", href: "/policies/privacy" },
       { label: "Terms", href: "/policies/terms" },

@@ -22,6 +22,8 @@ Status: ✅ done · 🔄 in progress · ⏳ blocked · ⬜ not started
 - CA and bank answers on export compliance.
 - Choose the single local folder for all Cozy Gifting files.
 - Supply the logo (light and dark versions, plus a square icon).
+- Support email and contact details to publish on the Contact page.
+- Policy text (shipping, returns, cancellation, privacy, terms, cookies) reflecting real supplier arrangements.
 
 ## Phase 2: Brand and design
 
@@ -35,6 +37,19 @@ Status: ✅ done · 🔄 in progress · ⏳ blocked · ⬜ not started
 | Homepage design prototype       | UI/UX    | ✅     | Screenshots on desktop/tablet/phone   |
 | Owner design approval           | Owner    | ⏳     | Review screenshots                    |
 
-## Next: Phase 3 (Core storefront pages)
+## Phase 3: Core storefront pages
 
-Collection, product, cart, search, gift finder, account, policy and content page layouts.
+| Task                                     | Role        | Status | Test                           |
+| ---------------------------------------- | ----------- | ------ | ------------------------------ |
+| Catalogue data layer (Shopify-shaped)    | Backend/API | ✅     | Unit tests                     |
+| Collection, occasion and recipient pages | Frontend    | ✅     | Browser tests                  |
+| Product page layout                      | Frontend    | ✅     | Browser test on layout preview |
+| Search and bag pages                     | Frontend    | ✅     | Browser tests                  |
+| Content and coming-soon pages            | Frontend    | ✅     | Every link returns 200         |
+| Policy pages (text from Shopify)         | Frontend    | ✅     | Browser test                   |
+| Owner review                             | Owner       | ⏳     | Screenshots                    |
+
+## Next: Phase 4 (Shopify)
+
+Needs a Shopify store on the Basic plan and Headless app keys. Then: real products, cart and checkout hand-off,
+webhook revalidation.

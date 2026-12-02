@@ -102,3 +102,26 @@ body {
     animation: cg-twinkle 3s ease-in-out infinite;
   }
 }
+
+/* Rich text written in Shopify (product descriptions, policies). */
+.prose-cg :where(h2, h3) {
+  font-family: var(--font-display);
+  color: var(--cg-graphite-navy);
+  margin-top: 1.5em;
+  font-size: 1.25rem;
+}
+.prose-cg :where(p, ul, ol) {
+  line-height: 1.7;
+}
+.prose-cg :where(ul) {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+.prose-cg :where(ol) {
+  list-style: decimal;
+  padding-left: 1.25rem;
+}
+.prose-cg :where(a) {
+  color: var(--cg-electric-blue);
+  text-decoration: underline;
+}

@@ -1,0 +1,54 @@
+/** Storefront data shapes used by pages. A subset of Shopify's Storefront API types. */
+
+export type Money = { amount: string; currencyCode: string };
+
+export type ShopifyImage = {
+  url: string;
+  altText: string | null;
+  width: number | null;
+  height: number | null;
+};
+
+export type ProductVariant = {
+  id: string;
+  title: string;
+  availableForSale: boolean;
+  price: Money;
+  compareAtPrice: Money | null;
+  selectedOptions: { name: string; value: string }[];
+};
+
+export type ProductCard = {
+  id: string;
+  handle: string;
+  title: string;
+  availableForSale: boolean;
+  featuredImage: ShopifyImage | null;
+  priceRange: { minVariantPrice: Money; maxVariantPrice: Money };
+};
+
+export type Product = ProductCard & {
+  descriptionHtml: string;
+  vendor: string;
+  productType: string;
+  tags: string[];
+  images: ShopifyImage[];
+  options: { name: string; values: string[] }[];
+  variants: ProductVariant[];
+  seo: { title: string | null; description: string | null };
+};
+
+export type Collection = {
+  handle: string;
+  title: string;
+  description: string;
+  products: ProductCard[];
+};
+
+export type Policy = { title: string; body: string };
+
+/**
+ * Every catalogue read says whether Shopify answered. "not-connected" means the store
+ * isn't linked yet, so pages show an honest empty state instead of invented products.
+ */
+export type CatalogResult<T> = { status: "ok"; data: T } | { status: "not-connected" };
