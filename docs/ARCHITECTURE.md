@@ -48,7 +48,7 @@ Server routes (secrets live here) ───► Shopify Admin API (orders, return
 | 2026-12-02 | Wishlist stored in the browser as product ids; details re-read from Shopify                  | Works without an account, never shows stale prices; account sync later      |
 | 2026-12-02 | Accounts and order tracking use Shopify's hosted customer accounts                           | No passwords or order data on our servers; free; live tracking from Shopify |
 | 2026-12-02 | Search suggestions through a cached `/api/search/suggest` route (Shopify predictive search)  | Token stays on the server; results cached for a minute                      |
-| 2026-12-02 | Gift Assistant on Cloudflare Workers AI free plan (owner: "use free models")                 | ₹0; free-plan requests fail instead of billing; data not used to train      |
+| 2026-12-02 | Gift Assistant on Cloudflare Workers AI free plan (owner: "use free models")                 | ₹0; free-plan requests fail instead of billing                              |
 | 2026-12-02 | AI never writes product data: it reads the request, the site searches Shopify, AI only picks | No invented products, prices or promises; reasons are filtered              |
 | 2026-12-02 | Gemini free tier not used                                                                    | Google may train on free-tier data, and free tier can't serve UK users      |
 | 2026-12-02 | Gift Magazine stories live in Shopify's blog "magazine"                                      | Owner writes and publishes in Shopify Admin; no extra CMS                   |
