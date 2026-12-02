@@ -56,6 +56,33 @@ export const wishlist = {
   remove(id: string) {
     write(read().filter((x) => x !== id));
   },
+  /** Adds gifts from a shared list, keeping ones already saved. */
+  addMany(ids: string[]) {
+    const current = read();
+    write([...ids.filter((id) => GID.test(id) && !current.includes(id)), ...current]);
+  },
 };
+
+const GID_PREFIX = "gid://shopify/Product/";
+
+/** Short form for share links: "123,456" instead of full Shopify ids. */
+export function encodeSharedList(ids: string[]): string {
+  return ids
+    .filter((id) => GID.test(id))
+    .slice(0, MAX)
+    .map((id) => id.slice(GID_PREFIX.length))
+    .join(",");
+}
+
+/** Reads a share link's list back into Shopify ids, ignoring anything that isn't a product number. */
+export function decodeSharedList(value: string | null | undefined): string[] {
+  if (!value) return [];
+  const ids = value
+    .split(",")
+    .map((n) => n.trim())
+    .filter((n) => /^\d{1,20}$/.test(n))
+    .map((n) => `${GID_PREFIX}${n}`);
+  return [...new Set(ids)].slice(0, MAX);
+}
 
 export const isProductId = (id: string) => GID.test(id);

@@ -5,7 +5,8 @@ import { Container } from "@/components/layout/container";
 import { Badge, buttonStyles } from "@/components/ui";
 import { ArrowRightIcon } from "@/components/ui/icons";
 import { brand } from "@/lib/brand";
-import { categoryTiles, featuredCollections, homeOccasions, seasonalSpotlight } from "@/lib/home-content";
+import { cacheLife } from "next/cache";
+import { categoryTiles, featuredCollections, homeOccasions, spotlightFor } from "@/lib/home-content";
 import { primaryLinks, recipients } from "@/lib/navigation";
 import { cn } from "@/lib/utils/cn";
 
@@ -229,9 +230,13 @@ function ProductShowcase() {
   );
 }
 
-function SeasonalShowcase() {
+/** Changes with the gifting calendar; re-checked every few hours. */
+async function SeasonalShowcase() {
+  "use cache";
+  cacheLife("hours");
+  const seasonalSpotlight = spotlightFor(new Date());
   return (
-    <section aria-labelledby="seasonal-title" className="py-20">
+    <section aria-labelledby="seasonal-title" data-season={seasonalSpotlight.id} className="py-20">
       <Container>
         <div className="text-white-cool relative overflow-hidden rounded-lg bg-[linear-gradient(120deg,#1b56a8,#101c2d_70%)] px-6 py-14 sm:px-12">
           <span

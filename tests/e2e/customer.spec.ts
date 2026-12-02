@@ -38,3 +38,19 @@ test.describe("customer features", () => {
     }
   });
 });
+
+test("a shared gift list link opens honestly before the catalogue is live", async ({ page }) => {
+  await page.goto("/wishlist/shared?items=101,202");
+  await expect(page.getByRole("heading", { name: "A gift list for you" })).toBeVisible();
+  await expect(page.getByText("These gifts will appear once our catalogue is live.")).toBeVisible();
+  await page.goto("/wishlist/shared?items=<script>");
+  await expect(page.getByText("This share link doesn't include any gifts.", { exact: false })).toBeVisible();
+});
+
+test("homepage spotlight follows the gifting calendar", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("section[data-season]")).toHaveAttribute(
+    "data-season",
+    /^(valentines|halloween|christmas|new-year|everyday)$/,
+  );
+});

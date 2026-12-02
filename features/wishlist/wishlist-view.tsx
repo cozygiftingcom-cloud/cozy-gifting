@@ -1,14 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useSyncExternalStore } from "react";
 import { ProductGrid } from "@/components/catalog/product-card";
 import { buttonStyles } from "@/components/ui/button";
 import { wishlist } from "@/features/wishlist/store";
-import type { ProductCard } from "@/lib/shopify/types";
-
-type Loaded =
-  { key: string; status: "ok"; products: ProductCard[] } | { key: string; status: "not-connected" | "error" };
+import { ShareList } from "@/features/wishlist/share-list";
+import { useProducts } from "@/features/wishlist/use-products";
 
 /** The shopper's saved gifts, with prices and stock read fresh from Shopify. */
 export function WishlistView() {
@@ -18,26 +16,7 @@ export function WishlistView() {
     () => true,
     () => false,
   );
-  const key = ids.join(",");
-  const [loaded, setLoaded] = useState<Loaded | null>(null);
-
-  useEffect(() => {
-    if (!key) return;
-    const controller = new AbortController();
-    fetch(`/api/wishlist?ids=${encodeURIComponent(key)}`, { signal: controller.signal })
-      .then((res) => res.json() as Promise<{ status: string; data?: ProductCard[] }>)
-      .then((body) =>
-        setLoaded(
-          body.status === "ok" && body.data
-            ? { key, status: "ok", products: body.data }
-            : { key, status: body.status === "not-connected" ? "not-connected" : "error" },
-        ),
-      )
-      .catch((error: Error) => {
-        if (error.name !== "AbortError") setLoaded({ key, status: "error" });
-      });
-    return () => controller.abort();
-  }, [key]);
+  const loaded = useProducts(ids);
 
   if (!hydrated) return <Message>Loading your wishlist…</Message>;
   if (!ids.length) {
@@ -50,8 +29,7 @@ export function WishlistView() {
       </Message>
     );
   }
-  // Results for an older list are ignored until the current one arrives.
-  if (!loaded || loaded.key !== key) return <Message>Loading your wishlist…</Message>;
+  if (!loaded) return <Message>Loading your wishlist…</Message>;
   if (loaded.status === "not-connected")
     return <Message>Your saved gifts will appear once our catalogue is live.</Message>;
   if (loaded.status === "error")
@@ -62,18 +40,21 @@ export function WishlistView() {
   const missing = ids.length - loaded.products.length;
   return (
     <div className="flex flex-col gap-8">
-      <p className="text-fg-muted text-sm">
-        Saved on this device. {visible.length} {visible.length === 1 ? "gift" : "gifts"}.
-        {missing > 0
-          ? ` ${missing} saved ${missing === 1 ? "gift is" : "gifts are"} no longer available.`
-          : ""}
-      </p>
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <p className="text-fg-muted text-sm">
+          Saved on this device. {visible.length} {visible.length === 1 ? "gift" : "gifts"}.
+          {missing > 0
+            ? ` ${missing} saved ${missing === 1 ? "gift is" : "gifts are"} no longer available.`
+            : ""}
+        </p>
+        {visible.length ? <ShareList ids={visible.map((p) => p.id)} /> : null}
+      </div>
       {visible.length ? <ProductGrid products={visible} /> : null}
     </div>
   );
 }
 
-function Message({ children }: { children: React.ReactNode }) {
+export function Message({ children }: { children: React.ReactNode }) {
   return (
     <div role="status" className="text-fg-muted flex flex-col items-start gap-4">
       {children}
