@@ -42,8 +42,8 @@ export function HeroGift({ className }: { className?: string }) {
 
   useEffect(() => {
     // Reading browser capabilities is only possible after hydration.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     const phone = window.matchMedia("(max-width: 640px)").matches;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setLowPower(phone || (navigator.hardwareConcurrency ?? 8) <= 4);
     // On phones the 3D box loads only when tapped, so the page stays fast for everyone else.
     const decide = () => {
