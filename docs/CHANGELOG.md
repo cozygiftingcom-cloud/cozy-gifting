@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### Phase 10: Launch on Cloudflare (in progress)
+
+- The site now builds and runs on Cloudflare Workers (free plan) with OpenNext. All browser tests pass
+  against a local Worker.
+- Shopify data caching switched to a method that Cloudflare supports; catalogue changes still refresh through
+  Shopify webhooks.
+- Product photos are resized by Shopify's own image CDN, so no paid image service is needed.
+
 ### Remaining features (in progress)
 
 - Seasonal homepage: the spotlight follows the gifting calendar (Valentine's Day, Halloween, Christmas, New Year)

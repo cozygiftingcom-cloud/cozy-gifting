@@ -7,7 +7,6 @@ import { ArrowRightIcon } from "@/components/ui/icons";
 import { NewsletterForm } from "@/features/newsletter/newsletter-form";
 import { newsletterEnabled } from "@/features/newsletter/subscribe";
 import { brand } from "@/lib/brand";
-import { cacheLife } from "next/cache";
 import { categoryTiles, featuredCollections, homeOccasions, spotlightFor } from "@/lib/home-content";
 import { primaryLinks, recipients } from "@/lib/navigation";
 import { cn } from "@/lib/utils/cn";
@@ -17,6 +16,9 @@ import { cn } from "@/lib/utils/cn";
  * Product, review and newsletter areas show honest empty or preview states until
  * Shopify (Phase 4) and email marketing (Phase 9) are connected.
  */
+/** Rebuild the homepage hourly so the seasonal spotlight follows the calendar. */
+export const revalidate = 3600;
+
 export default function HomePage() {
   return (
     <main id="main" className="flex-1">
@@ -232,10 +234,8 @@ function ProductShowcase() {
   );
 }
 
-/** Changes with the gifting calendar; re-checked every few hours. */
-async function SeasonalShowcase() {
-  "use cache";
-  cacheLife("hours");
+/** Changes with the gifting calendar; the page is regenerated hourly (see `revalidate`). */
+function SeasonalShowcase() {
   const seasonalSpotlight = spotlightFor(new Date());
   return (
     <section aria-labelledby="seasonal-title" data-season={seasonalSpotlight.id} className="py-20">

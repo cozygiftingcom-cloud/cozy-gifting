@@ -118,3 +118,15 @@ Status: ✅ done · 🔄 in progress · ⏳ blocked · ⬜ not started
 | Structured data for shop, site search and products        | Frontend | ✅     | Unit tests                               |
 | Branded error page when Shopify can't be reached          | Frontend | ✅     | Seen live during the access-denied issue |
 | Re-test with real products (bag, checkout, product pages) | QA       | ⏳     | Needs published products                 |
+
+## Phase 10: Launch on Cloudflare (in progress)
+
+| Task                                             | Owner    | Status | Verification                                          |
+| ------------------------------------------------ | -------- | ------ | ----------------------------------------------------- |
+| Build the site as a Cloudflare Worker (OpenNext) | DevOps   | ✅     | `npm run cf:build`                                    |
+| Caching reworked so pages run on Workers         | Backend  | ✅     | 110 browser tests pass against the local Worker       |
+| Shopify images resized by Shopify's CDN          | Frontend | ✅     | Unit test                                             |
+| Cloudflare cache stores (KV, D1) created         | DevOps   | ⏳     | Needs Cloudflare access (API token or Workers Builds) |
+| Staging deploy on `*.workers.dev`                | DevOps   | ⏳     | Same                                                  |
+| Shopify webhooks registered to the staging URL   | Owner    | ⏳     | Shopify Admin → Settings → Notifications → Webhooks   |
+| cozygifting.com pointed at the site (production) | Owner    | ⏳     | Needs owner approval                                  |

@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Cloudflare Workers (free plan). Built with `npm run cf:build`, previewed with `npm run cf:preview`.
+  "name": "cozy-gifting",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-15",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "observability": { "enabled": true },
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "cozy-gifting" }],
+  // Cached Shopify data, and cache tags for Shopify webhook refreshes. Wrangler creates both on the
+  // first deploy and remembers them; add their ids here afterwards to pin them.
+  "kv_namespaces": [{ "binding": "NEXT_INC_CACHE_KV" }],
+  "d1_databases": [
+    {
+      "binding": "NEXT_TAG_CACHE_D1",
+      "database_name": "cozy-gifting-tags",
+    },
+  ],
+}
