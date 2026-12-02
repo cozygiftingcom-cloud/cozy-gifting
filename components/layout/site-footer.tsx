@@ -12,6 +12,14 @@ export function SiteFooter() {
           <Logo mode="dark" />
           <p className="text-silver max-w-xs text-sm">{brand.tagline}</p>
           <p className="text-silver text-sm">Gifts for the USA, UK, Australia and Canada.</p>
+          {brand.supportEmail ? (
+            <a
+              href={`mailto:${brand.supportEmail}`}
+              className="text-white-cool text-sm underline-offset-4 hover:underline"
+            >
+              {brand.supportEmail}
+            </a>
+          ) : null}
         </div>
         <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
           {footerLinks.map((group) => (

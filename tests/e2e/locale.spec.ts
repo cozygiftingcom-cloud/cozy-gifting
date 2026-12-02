@@ -53,3 +53,14 @@ test("corporate page offers a quote request that opens the email app", async ({ 
   await page.getByRole("button", { name: "Open my email app" }).click();
   await expect(page.getByText("Please enter your name.")).toBeVisible();
 });
+
+test("footer and contact page show the support address", async ({ page }) => {
+  await page.goto("/contact");
+  await expect(page.getByRole("main").getByRole("link", { name: "support@cozygifting.com" })).toHaveAttribute(
+    "href",
+    "mailto:support@cozygifting.com",
+  );
+  await expect(
+    page.getByRole("contentinfo").getByRole("link", { name: "support@cozygifting.com" }),
+  ).toBeVisible();
+});

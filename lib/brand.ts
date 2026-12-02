@@ -5,7 +5,7 @@ export const brand = {
   heroHeadline: "Make Someone's World a Little More Wonderful.",
   domain: "cozygifting.com",
   /** Public support address, shown on the site. Null until the owner confirms which address to publish. */
-  supportEmail: "cozygifting.com@gmail.com" as string | null,
+  supportEmail: "support@cozygifting.com" as string | null,
   markets: [
     { country: "US", currency: "USD", locale: "en-US" },
     { country: "GB", currency: "GBP", locale: "en-GB" },
