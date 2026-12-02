@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Cozy Gifting
 
-## Getting Started
+_Where Every Gift Becomes Extraordinary._
 
-First, run the development server:
+Headless storefront for **cozygifting.com**, an international luxury gifting shop for the USA, UK, Australia and Canada.
+Shopify is the commerce backend (products, stock, orders, customers, checkout); this Next.js app is the storefront.
+
+**Status:** Phase 1 (foundation) of 10. See [`docs/TASK_TRACKER.md`](docs/TASK_TRACKER.md).
+
+## Quick start
+
+Requires Node.js 22 or newer.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm ci
+cp .env.example .env.local   # fill in values; never commit this file
+npm run dev                   # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Page             | What it is                                                     |
+| ---------------- | -------------------------------------------------------------- |
+| `/`              | Temporary holding page until the real homepage (Phase 3)       |
+| `/design-system` | Internal preview of colours, type and components (not indexed) |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command             | Does                                         |
+| ------------------- | -------------------------------------------- |
+| `npm run dev`       | Local development server                     |
+| `npm run build`     | Production build                             |
+| `npm run lint`      | ESLint                                       |
+| `npm run typecheck` | TypeScript check                             |
+| `npm test`          | Unit tests (Vitest)                          |
+| `npm run test:e2e`  | Browser tests, desktop + mobile (Playwright) |
+| `npm run format`    | Prettier                                     |
 
-## Learn More
+## Project documents
 
-To learn more about Next.js, take a look at the following resources:
+[Plan](docs/PROJECT_PLAN.md) · [Architecture](docs/ARCHITECTURE.md) · [Design system](docs/DESIGN_SYSTEM.md) ·
+[API integrations](docs/API_INTEGRATIONS.md) · [Environment setup](docs/ENVIRONMENT_SETUP.md) ·
+[Testing](docs/TESTING.md) · [Deployment](docs/DEPLOYMENT.md) · [Changelog](docs/CHANGELOG.md) ·
+[Known limitations](docs/KNOWN_LIMITATIONS.md) · [Task tracker](docs/TASK_TRACKER.md)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Repository layout
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+app/          routes, layouts and server routes (Next.js App Router)
+components/   shared UI (ui/) and layout pieces (layout/)
+features/     one folder per feature (cart, product, gift-finder, ...)
+lib/          Shopify client, env validation, money, brand, utilities
+public/       images, 3D models, fonts
+styles/       design tokens
+tests/        unit/ (Vitest) and e2e/ (Playwright)
+docs/         project documentation
+```

@@ -1,0 +1,25 @@
+# Testing
+
+| Layer         | Tool             | Command                                | Location      |
+| ------------- | ---------------- | -------------------------------------- | ------------- |
+| Unit          | Vitest           | `npm test`                             | `tests/unit/` |
+| Browser       | Playwright       | `npm run test:e2e`                     | `tests/e2e/`  |
+| Types         | TypeScript       | `npm run typecheck`                    |               |
+| Lint / format | ESLint, Prettier | `npm run lint`, `npm run format:check` |               |
+
+Browser tests run against a production build on two profiles: desktop Chrome and a Pixel 7 phone.
+Run `npm run build` first.
+
+Rules:
+
+- A feature is complete only when it works, is responsive, handles errors, is tested and is documented.
+- Never use fabricated data to pass a real integration test. Unit tests mock network calls with clearly fake values.
+- Every page test checks for console errors and horizontal scrolling.
+
+## Results log
+
+| Date       | Run                        | Result                                   |
+| ---------- | -------------------------- | ---------------------------------------- |
+| 2026-12-02 | Unit (Vitest)              | 12 passed                                |
+| 2026-12-02 | Browser (desktop + mobile) | 9 passed, 1 skipped (keyboard on mobile) |
+| 2026-12-02 | Lint, typecheck, build     | Clean                                    |
