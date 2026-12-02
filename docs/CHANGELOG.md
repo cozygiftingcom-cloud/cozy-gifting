@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+### Phase 3: Core storefront pages (2026-12-02)
+
+- Collection, occasion and recipient pages with sorting, reading Shopify collections; "arriving soon" state until the store is connected.
+- Product page (Shopify data only) with gallery, option picker, live price and availability; layout preview at `/design-system/product`.
+- Search page, bag page, Gift Finder, corporate, about, contact, FAQ, track order, magazine, account and wishlist pages with honest "coming soon" states.
+- Six policy pages whose text comes from Shopify; nothing is invented.
+- Real 404s for unknown slugs (`proxy.ts`); sitemap lists all public pages.
+- Browser tests: every menu and footer link opens, no invented prices or policies, option picker, no horizontal scroll.
+
 ### Phase 2: Brand and design (2026-12-02)
 
 - Placeholder text logo (owner's logo to follow); Fraunces + Inter confirmed as default fonts.

@@ -37,3 +37,6 @@ Server routes (secrets live here) ───► Shopify Admin API (orders, return
 | 2026-12-02 | Provisional fonts: Fraunces (display) and Inter (body), self-hosted via `next/font`       | Free, fast, no requests to Google from shoppers; final pick in Phase 2   |
 | 2026-12-02 | Vitest (unit) + Playwright (browser, desktop and mobile)                                  | Fast logic tests plus real-browser checks                                |
 | 2026-12-02 | Checkout charges in one currency (USD); other currencies are display-only until confirmed | Shopify Payments is not available to India-registered businesses         |
+| 2026-12-02 | Catalogue reads return a "not-connected" status instead of throwing or faking data        | Pages stay honest before Shopify is linked                               |
+| 2026-12-02 | `proxy.ts` returns 404 for unknown collection, occasion, recipient and policy slugs       | Streamed pages can't change status after they start; avoids soft 404s    |
+| 2026-12-02 | Policy text lives in Shopify (built-in policies + Pages)                                  | Owner edits legal text in Shopify Admin; the site never invents it       |

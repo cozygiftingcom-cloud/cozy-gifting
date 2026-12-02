@@ -56,8 +56,8 @@ test.describe("site header and footer", () => {
     await expect(policies.getByRole("link", { name: "Privacy" })).toBeVisible();
   });
 
-  test("pages that aren't built yet show a friendly not-found page", async ({ page }) => {
-    const res = await page.goto("/collections/all");
+  test("missing pages show a friendly not-found page", async ({ page }) => {
+    const res = await page.goto("/this-page-does-not-exist");
     expect(res?.status()).toBe(404);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("This page isn't here yet.");
   });

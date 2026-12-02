@@ -64,5 +64,18 @@ not shrunk from desktop.
 | `AnnouncementBar` | `components/layout/announcement-bar.tsx` | factual messages only                                       |
 | Homepage sections | `app/page.tsx`, `components/home/`       | editorial copy in `lib/home-content.ts`                     |
 
+## Components (Phase 3)
+
+| Component                         | File                                  | Notes                                            |
+| --------------------------------- | ------------------------------------- | ------------------------------------------------ |
+| `PageHeader`                      | `components/layout/page-header.tsx`   | ivory title band for listing and content pages   |
+| `ComingSoonPage`                  | `components/layout/coming-soon.tsx`   | real page whose feature opens in a later phase   |
+| `EmptyState`                      | `components/catalog/empty-state.tsx`  | honest "nothing yet" message with a next step    |
+| `ProductCard`, `ProductGrid`      | `components/catalog/product-card.tsx` | Shopify image, title, price, sold-out badge      |
+| `ListingPage`                     | `components/catalog/listing-page.tsx` | collection/occasion/recipient pages with sorting |
+| `ProductDetails`, `VariantPicker` | `components/catalog/`                 | gallery, options, live price and availability    |
+
+Product page layout preview (fictional sample, not indexed): `/design-system/product`.
+
 Honest states: product grid is a labelled layout preview, reviews show "no reviews yet", newsletter and currency
 selector are disabled until their phases, and unbuilt pages show a friendly not-found page.

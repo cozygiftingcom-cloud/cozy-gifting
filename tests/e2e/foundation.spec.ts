@@ -4,14 +4,12 @@ test.describe("foundation", () => {
   test("home page shows the approved headline with no console errors", async ({ page }) => {
     const errors: string[] = [];
     page.on("console", (msg) => {
-      // Failed requests are checked below through their responses instead.
+      // Failed requests are checked below, with their URL.
       if (msg.type() === "error" && !msg.text().startsWith("Failed to load resource"))
         errors.push(msg.text());
     });
     page.on("response", (res) => {
-      // Until Phase 3, links prefetch pages that aren't built yet (RSC "?_rsc=" requests).
-      // Any other failed request (fonts, scripts, styles) is a real error.
-      if (res.status() >= 400 && !res.url().includes("_rsc=")) errors.push(`${res.status()} ${res.url()}`);
+      if (res.status() >= 400) errors.push(`${res.status()} ${res.url()}`);
     });
     page.on("pageerror", (err) => errors.push(err.message));
 
@@ -31,7 +29,7 @@ test.describe("foundation", () => {
   });
 
   test("no horizontal scrolling", async ({ page }) => {
-    for (const path of ["/", "/design-system", "/design-system/brand", "/collections/all"]) {
+    for (const path of ["/", "/design-system", "/design-system/brand", "/this-page-does-not-exist"]) {
       await page.goto(path);
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
