@@ -20,7 +20,9 @@ Date: 2026-12-02. Build tested in the "store not connected" state (the Storefron
 - Badge text ("Layout preview") was slightly too faint against its background (4.2:1); now 5.9:1.
 - When Shopify could not be reached, a page showed the browser's bare error page. It now shows a branded
   "We couldn't load this page" page with Try again, kept out of search results.
-- The 3D hero now waits until the page has loaded and the browser is idle before fetching 3D code.
+- The 3D hero now waits until the page has loaded and the browser is idle before fetching 3D code. On
+  phones (owner decision) it loads only when the shopper taps "Tap to open in 3D"; this lifted the home
+  page's phone speed score from 74–79 to 94–95.
 - Gift Finder: choices made in the split second before the page finished streaming could be reset.
   The placeholder form is now marked busy, and the test waits for the real form.
 - Search engines now get structured data: the shop, a site search box, and each product's real
@@ -28,9 +30,6 @@ Date: 2026-12-02. Build tested in the "store not connected" state (the Storefron
 
 ## Known gaps
 
-- Home page speed on low-end phones: the 3D gift box (three.js, about 240 KB compressed) runs after load
-  and costs about 0.7 s of main-thread time in Lighthouse's slow-phone simulation. Option: on phones,
-  load 3D only after the shopper taps the box. Owner decision.
 - Not yet testable without products: add to bag, checkout hand-off, product pages, structured data on a
   real product, and live search suggestions.
 - Real-device checks (iPhone Safari, Android Chrome) should be done on the staging site in Phase 10.

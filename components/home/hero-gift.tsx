@@ -10,7 +10,7 @@ const GiftBoxScene = dynamic(() => import("@/components/three/gift-box-scene").t
   ssr: false,
 });
 
-type Mode = "art" | "3d";
+type Mode = "art" | "tap" | "3d";
 
 /** Decides whether this visitor gets the 3D gift box or the lightweight illustrated one. */
 function chooseMode(): Mode {
@@ -43,14 +43,20 @@ export function HeroGift({ className }: { className?: string }) {
   useEffect(() => {
     // Reading browser capabilities is only possible after hydration.
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setLowPower(window.matchMedia("(max-width: 640px)").matches || (navigator.hardwareConcurrency ?? 8) <= 4);
+    const phone = window.matchMedia("(max-width: 640px)").matches;
+    setLowPower(phone || (navigator.hardwareConcurrency ?? 8) <= 4);
+    // On phones the 3D box loads only when tapped, so the page stays fast for everyone else.
+    const decide = () => {
+      const chosen = chooseMode();
+      setMode(chosen === "3d" && phone ? "tap" : chosen);
+    };
     // Fetch the 3D code only once the page has loaded and the browser is idle, so it never
     // delays the first paint or typing on slow phones.
     let idle: number | undefined;
     const start = () => {
       idle = window.requestIdleCallback
-        ? window.requestIdleCallback(() => setMode(chooseMode()), { timeout: 3000 })
-        : window.setTimeout(() => setMode(chooseMode()), 1500);
+        ? window.requestIdleCallback(decide, { timeout: 3000 })
+        : window.setTimeout(decide, 1500);
     };
     if (document.readyState === "complete") start();
     else window.addEventListener("load", start, { once: true });
@@ -94,6 +100,20 @@ export function HeroGift({ className }: { className?: string }) {
       <GiftBoxArt
         className={cn("absolute inset-0 max-w-none transition-opacity duration-700", ready && "opacity-0")}
       />
+      {mode === "tap" ? (
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            tapped.current = true;
+            progress.current = 1;
+            setMode("3d");
+          }}
+          className="bg-navy/80 text-white-cool absolute bottom-4 left-1/2 min-h-11 -translate-x-1/2 rounded-full px-5 text-sm backdrop-blur"
+        >
+          Tap to open in 3D
+        </button>
+      ) : null}
       {mode === "3d" && visible ? (
         <div
           className={cn(

@@ -7,7 +7,7 @@
 - Accessibility scan of every page type and an internal link check now run with the browser tests.
 - Search engines get structured data for the shop, site search and products (real Shopify prices and stock).
 - A branded "We couldn't load this page" page replaces the bare error page when Shopify can't be reached.
-- The 3D hero loads after the page is idle; badge contrast fixed. Details in docs/QA_REPORT.md.
+- The 3D hero loads after the page is idle, and on phones only when tapped; badge contrast fixed. Details in docs/QA_REPORT.md.
 
 ### Phase 8: Business and international (in progress)
 

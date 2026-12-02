@@ -15,7 +15,7 @@ test.describe("3D hero gift", () => {
   });
 
   test.describe("with WebGL", () => {
-    test("swaps in the 3D box, opens on tap, and pauses offscreen", async ({ page }) => {
+    test("swaps in the 3D box, opens on tap, and pauses offscreen", async ({ page, isMobile }) => {
       const errors: string[] = [];
       page.on("pageerror", (err) => errors.push(err.message));
       page.on("console", (msg) => {
@@ -24,12 +24,18 @@ test.describe("3D hero gift", () => {
 
       await page.goto("/");
       const gift = page.locator(heroGift);
+      if (isMobile) {
+        // Phones keep the light illustrated box until the shopper asks for 3D.
+        await page.waitForLoadState("networkidle");
+        await expect(gift.locator("canvas")).toHaveCount(0);
+        await gift.getByRole("button", { name: "Tap to open in 3D" }).click();
+      }
       await expect(gift).toHaveAttribute("data-hero-gift", "3d", { timeout: 20_000 });
       const canvas = gift.locator("canvas");
       await expect(canvas).toHaveCount(1);
       await expect(gift.locator('[aria-hidden="true"]').first()).toBeAttached();
 
-      await gift.click();
+      if (!isMobile) await gift.click();
       await page.waitForTimeout(500);
 
       // Far below the hero, the canvas is removed so it stops using the GPU.
