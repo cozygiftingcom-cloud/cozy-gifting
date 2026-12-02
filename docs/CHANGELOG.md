@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### Phase 8: Business and international (in progress)
+
+- "Ship to" picker in the header and mobile menu (United States, United Kingdom, Australia, Canada). The choice
+  is remembered and passed to Shopify, so checkout opens with that country selected.
+- Product and bag pages say which currency the shopper is charged in, straight from Shopify.
+- Corporate gifting: a quote request form that opens the shopper's email app with the enquiry filled in. It
+  appears once the support email address is confirmed.
+
 ### Phase 7: AI and content (2026-12-02)
 
 - Gift Finder: choose who it's for, the occasion and a budget; results are real, in-stock Shopify gifts and the

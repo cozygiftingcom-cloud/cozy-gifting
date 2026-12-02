@@ -32,4 +32,5 @@ Rules:
 The Default cloud environment holds `SHOPIFY_STORE_DOMAIN` and `SHOPIFY_STOREFRONT_PRIVATE_TOKEN` and allows the
 store's `*.myshopify.com` host. Node's built-in fetch only uses the container's proxy with `NODE_USE_ENV_PROXY=1`,
 so run `NODE_USE_ENV_PROXY=1 npm run build` / `npm run start` to read the live store. Browser tests run against
-the "store not connected" state, like CI: build with the Shopify variables unset (see TESTING.md).
+the "store not connected" and "assistant not set up" states, like CI: build and test with the Shopify and
+Cloudflare variables unset (see TESTING.md).

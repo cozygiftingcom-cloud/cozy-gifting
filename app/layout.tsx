@@ -3,6 +3,7 @@ import { AnnouncementBar } from "@/components/layout/announcement-bar";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { CartCount } from "@/features/cart/cart-view";
+import { CountrySelector } from "@/features/locale/country-selector";
 import { Suspense } from "react";
 import { bodyFont, displayFont } from "@/lib/fonts";
 import { brand } from "@/lib/brand";
@@ -41,6 +42,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           bagCount={
             <Suspense fallback={null}>
               <CartCount />
+            </Suspense>
+          }
+          country={
+            <Suspense fallback={null}>
+              <CountrySelector className="flex" />
             </Suspense>
           }
         />

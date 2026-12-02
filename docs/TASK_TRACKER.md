@@ -86,13 +86,24 @@ Status: ✅ done · 🔄 in progress · ⏳ blocked · ⬜ not started
 
 ## Phase 7: AI and content
 
-| Task                                                         | Role     | Status | Test                                      |
-| ------------------------------------------------------------ | -------- | ------ | ----------------------------------------- |
-| Quiz Gift Finder (who, occasion, budget), real Shopify gifts | Frontend | ✅     | Unit tests; browser tests; live queries   |
-| AI Gift Assistant on Cloudflare Workers AI (free plan)       | Backend  | ✅     | Unit tests with mocks; browser test       |
-| AI choice: free models only (owner decision)                 | Owner    | ✅     | Cloudflare account and token added        |
-| Live AI test with the owner's Cloudflare account             | QA       | ⏳     | Runs when the cloud session next restarts |
-| Gift Magazine from the Shopify blog "magazine"               | Frontend | ✅     | Live queries; browser test                |
-| First magazine stories written in Shopify                    | Owner    | ⏳     | Shopify Admin → Content → Blog posts      |
+| Task                                                         | Role     | Status | Test                                    |
+| ------------------------------------------------------------ | -------- | ------ | --------------------------------------- |
+| Quiz Gift Finder (who, occasion, budget), real Shopify gifts | Frontend | ✅     | Unit tests; browser tests; live queries |
+| AI Gift Assistant on Cloudflare Workers AI (free plan)       | Backend  | ✅     | Unit tests with mocks; browser test     |
+| AI choice: free models only (owner decision)                 | Owner    | ✅     | Cloudflare account and token added      |
+| Live AI test with the owner's Cloudflare account             | QA       | ✅     | Passed 2026-12-02 (about 1.7 s)         |
+| Gift Magazine from the Shopify blog "magazine"               | Frontend | ✅     | Live queries; browser test              |
+| First magazine stories written in Shopify                    | Owner    | ⏳     | Shopify Admin → Content → Blog posts    |
 
-## Next: Phase 8 (business and international)
+## Phase 8: Business and international (in progress)
+
+| Task                                                            | Owner    | Status | Verification                                  |
+| --------------------------------------------------------------- | -------- | ------ | --------------------------------------------- |
+| "Ship to" country picker (US, UK, Australia, Canada)            | Frontend | ✅     | Unit tests; browser tests (desktop + mobile)  |
+| Delivery country passed to the Shopify bag and checkout         | Backend  | ✅     | Typed mutation; live test when store is back  |
+| "Charged in US dollars" notes on product and bag pages          | Frontend | ✅     | Shows Shopify's own currency code             |
+| Corporate quote request form (opens the shopper's email app)    | Frontend | ✅     | Unit tests; shown once a support email is set |
+| Public support email address                                    | Owner    | ⏳     | Owner confirms the address to publish         |
+| Storefront API access restored (Shopify answered access denied) | Owner    | ⏳     | Shopify Admin → Headless → Storefront API     |
+| Payments: PayPal Business India application                     | Owner    | ⏳     | Owner applies in Shopify Settings → Payments  |
+| Supplier apps chosen per supplier                               | Owner    | ⏳     | No fabricated integrations                    |

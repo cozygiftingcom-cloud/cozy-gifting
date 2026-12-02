@@ -9,7 +9,8 @@
 
 Browser tests run against a production build on two profiles: desktop Chrome and a Pixel 7 phone.
 Run `npm run build` first. Browser tests cover the "store not connected" state, as in CI; in the cloud
-container, build with the Shopify variables unset (`env -u SHOPIFY_STORE_DOMAIN -u SHOPIFY_STOREFRONT_PRIVATE_TOKEN npm run build`).
+container, build and test with the Shopify and Cloudflare variables unset (`env -u SHOPIFY_STORE_DOMAIN -u SHOPIFY_STOREFRONT_PRIVATE_TOKEN -u CLOUDFLARE_ACCOUNT_ID -u CLOUDFLARE_AI_TOKEN`
+before `npm run build` and `npm run test:e2e`).
 
 The 3D hero tests launch Chromium with a software WebGL renderer (`--use-angle=swiftshader`).
 

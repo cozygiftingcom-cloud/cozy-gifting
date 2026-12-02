@@ -66,8 +66,8 @@ export const getCartQuery = /* GraphQL */ `
 `;
 
 export const cartCreateMutation = /* GraphQL */ `
-  mutation CartCreate($lines: [CartLineInput!]) {
-    cartCreate(input: { lines: $lines }) {
+  mutation CartCreate($lines: [CartLineInput!], $country: CountryCode) {
+    cartCreate(input: { lines: $lines, buyerIdentity: { countryCode: $country } }) {
       cart {
         ...CartFields
       }
@@ -104,6 +104,19 @@ export const cartLinesUpdateMutation = /* GraphQL */ `
 export const cartLinesRemoveMutation = /* GraphQL */ `
   mutation CartLinesRemove($cartId: ID!, $lineIds: [ID!]!) {
     cartLinesRemove(cartId: $cartId, lineIds: $lineIds) {
+      cart {
+        ...CartFields
+      }
+      ${userErrors}
+    }
+  }
+  ${cartFields}
+`;
+
+/** Sets the delivery country, so Shopify checkout opens with it selected. */
+export const cartBuyerIdentityUpdateMutation = /* GraphQL */ `
+  mutation CartBuyerIdentityUpdate($cartId: ID!, $country: CountryCode!) {
+    cartBuyerIdentityUpdate(cartId: $cartId, buyerIdentity: { countryCode: $country }) {
       cart {
         ...CartFields
       }
