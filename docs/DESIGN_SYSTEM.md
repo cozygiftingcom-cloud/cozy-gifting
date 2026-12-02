@@ -17,10 +17,18 @@ Preview: `/design-system` (not indexed).
 Accessibility: gold is too light for small text on light backgrounds (2.96:1). Use `gold-text` (`#856630`, 4.65:1
 on ivory) for small gold text. Navy on gold is 7.46:1, so luxe buttons use navy text.
 
-## Typography (provisional until Phase 2 approval)
+## Typography
 
 - Display: **Fraunces** (soft, retro-leaning serif) for the Modern Groovy Luxury voice. `font-display`.
 - Body and navigation: **Inter**. `font-sans` (default).
+- Chosen as the default in Phase 2 (pairing 1). The alternatives are previewed at `/design-system/brand`;
+  switching is a one-file change in `lib/fonts.ts`.
+
+## Logo
+
+Placeholder text wordmark ("Cozy _Gifting_") until the owner supplies their own logo. The logo is rendered only
+by `components/brand/logo.tsx`, so swapping it in changes the header and footer together. Supply light and dark
+versions, plus a square icon for the favicon.
 
 ## Spacing, radius, shadow, motion
 
@@ -44,4 +52,17 @@ not shrunk from desktop.
 | `Badge`     | `components/ui/badge.tsx`         | never used for fabricated claims                         |
 | `Container` | `components/layout/container.tsx` | centred page width with gutters                          |
 
-Navigation, modals and the logo suite are built in Phase 2.
+## Components (Phase 2)
+
+| Component         | File                                     | Notes                                                       |
+| ----------------- | ---------------------------------------- | ----------------------------------------------------------- |
+| `buttonStyles()`  | `components/ui/button.tsx`               | button look for links                                       |
+| `Drawer`, `Modal` | `components/ui/drawer.tsx`, `modal.tsx`  | native `<dialog>`: focus trap, Escape, backdrop click       |
+| `SiteHeader`      | `components/layout/site-header.tsx`      | mega menus (desktop), menu/search/bag drawers               |
+| `MegaMenu`        | `components/layout/mega-menu.tsx`        | click, keyboard or hover; Escape and click-outside close it |
+| `SiteFooter`      | `components/layout/site-footer.tsx`      | link groups incl. all policy pages                          |
+| `AnnouncementBar` | `components/layout/announcement-bar.tsx` | factual messages only                                       |
+| Homepage sections | `app/page.tsx`, `components/home/`       | editorial copy in `lib/home-content.ts`                     |
+
+Honest states: product grid is a labelled layout preview, reviews show "no reviews yet", newsletter and currency
+selector are disabled until their phases, and unbuilt pages show a friendly not-found page.

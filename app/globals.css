@@ -72,3 +72,33 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* Hero decoration motion (disabled for reduced motion). */
+@keyframes cg-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(2deg);
+  }
+}
+@keyframes cg-twinkle {
+  0%,
+  100% {
+    opacity: 0.3;
+    scale: 0.8;
+  }
+  50% {
+    opacity: 1;
+    scale: 1.15;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cg-float {
+    animation: cg-float 6s ease-in-out infinite;
+  }
+  .cg-twinkle {
+    animation: cg-twinkle 3s ease-in-out infinite;
+  }
+}

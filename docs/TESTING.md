@@ -23,3 +23,6 @@ Rules:
 | 2026-12-02 | Unit (Vitest)              | 12 passed                                |
 | 2026-12-02 | Browser (desktop + mobile) | 9 passed, 1 skipped (keyboard on mobile) |
 | 2026-12-02 | Lint, typecheck, build     | Clean                                    |
+| 2026-12-02 | Phase 2 unit               | 12 passed                                |
+| 2026-12-02 | Phase 2 browser            | 22 passed, 4 skipped (device-specific)   |
+| 2026-12-02 | Phase 2 lint, types, build | Clean                                    |

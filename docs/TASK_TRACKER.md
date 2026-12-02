@@ -21,8 +21,20 @@ Status: ✅ done · 🔄 in progress · ⏳ blocked · ⬜ not started
 - Payment provider applications (PayPal Business India, Razorpay).
 - CA and bank answers on export compliance.
 - Choose the single local folder for all Cozy Gifting files.
+- Supply the logo (light and dark versions, plus a square icon).
 
-## Next: Phase 2 (Brand and design)
+## Phase 2: Brand and design
 
-Logo concepts, final typography, navigation and mega menus, modals, responsive layouts, homepage visual prototype,
-then owner design approval.
+| Task                            | Role     | Status | Test                                  |
+| ------------------------------- | -------- | ------ | ------------------------------------- |
+| Logo                            | Owner    | ⏳     | Owner supplies; text placeholder used |
+| Typography (Fraunces + Inter)   | UI/UX    | ✅     | Visual check                          |
+| Header, mega menus, mobile menu | Frontend | ✅     | Browser tests                         |
+| Drawer and modal                | Frontend | ✅     | Browser tests                         |
+| Footer and announcement bar     | Frontend | ✅     | Browser tests                         |
+| Homepage design prototype       | UI/UX    | ✅     | Screenshots on desktop/tablet/phone   |
+| Owner design approval           | Owner    | ⏳     | Review screenshots                    |
+
+## Next: Phase 3 (Core storefront pages)
+
+Collection, product, cart, search, gift finder, account, policy and content page layouts.
