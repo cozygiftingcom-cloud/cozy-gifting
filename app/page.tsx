@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { GiftBoxArt } from "@/components/home/gift-box-art";
+import { HeroGift } from "@/components/home/hero-gift";
 import { SectionHeading } from "@/components/home/section-heading";
 import { Container } from "@/components/layout/container";
 import { Badge, buttonStyles } from "@/components/ui";
@@ -66,7 +66,7 @@ function Hero() {
             </Link>
           </div>
         </div>
-        <GiftBoxArt className="mx-auto max-w-64 sm:max-w-sm lg:max-w-md" />
+        <HeroGift className="mx-auto max-w-64 sm:max-w-sm lg:max-w-md" />
       </Container>
     </section>
   );

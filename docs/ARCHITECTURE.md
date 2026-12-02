@@ -43,3 +43,6 @@ Server routes (secrets live here) ───► Shopify Admin API (orders, return
 | 2026-12-02 | Cart in Shopify's Cart API, id in an httpOnly cookie; checkout on Shopify's checkout      | No card data on our servers; Shopify handles tax, shipping and payment   |
 | 2026-12-02 | Webhook route verifies HMAC, then refreshes cache tags                                    | Catalogue changes appear within seconds without rebuilding               |
 | 2026-12-02 | Store currency USD (owner decision)                                                       | Single checkout currency for US/UK/AU/CA buyers without Shopify Payments |
+| 2026-12-02 | 3D with three.js + React Three Fiber, procedural hero box, lazily loaded with fallbacks   | No model download for the hero; the page works fully without 3D          |
+| 2026-12-02 | Product 3D models come from Shopify media (GLB), viewed with three.js's own loader        | Owner uploads models in Shopify Admin; no extra paid service or library  |
+| 2026-12-02 | GSAP not added yet: the hero animation runs in the 3D render loop                         | Fewer downloads; add GSAP only when a page needs timeline animation      |

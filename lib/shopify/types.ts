@@ -27,12 +27,21 @@ export type ProductCard = {
   priceRange: { minVariantPrice: Money; maxVariantPrice: Money };
 };
 
+/** A 3D model uploaded to the product in Shopify Admin (Products > Media). */
+export type ProductModel = {
+  /** GLB file on Shopify's CDN. */
+  url: string;
+  alt: string | null;
+  previewImage: ShopifyImage | null;
+};
+
 export type Product = ProductCard & {
   descriptionHtml: string;
   vendor: string;
   productType: string;
   tags: string[];
   images: ShopifyImage[];
+  models: ProductModel[];
   options: { name: string; values: string[] }[];
   variants: ProductVariant[];
   seo: { title: string | null; description: string | null };

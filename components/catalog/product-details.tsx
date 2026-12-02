@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ProductModel } from "@/components/catalog/product-model";
 import { VariantPicker } from "@/components/catalog/variant-picker";
 import type { Product } from "@/lib/shopify/types";
 
@@ -31,6 +32,7 @@ export function ProductDetails({ product, purchasable = true }: { product: Produ
         ) : (
           <div className="bg-ivory aspect-[4/5] rounded-lg sm:col-span-2" aria-hidden="true" />
         )}
+        {product.models[0] ? <ProductModel model={product.models[0]} title={product.title} /> : null}
       </div>
       <div className="flex flex-col gap-6 lg:sticky lg:top-8 lg:self-start">
         <div className="flex flex-col gap-2">

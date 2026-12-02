@@ -22,6 +22,7 @@ const specimen: Product = {
   availableForSale: true,
   featuredImage: null,
   images: [],
+  models: [],
   priceRange: { minVariantPrice: usd("0"), maxVariantPrice: usd("0") },
   seo: { title: null, description: null },
   descriptionHtml:
