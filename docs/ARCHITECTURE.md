@@ -1,0 +1,39 @@
+# Architecture
+
+## Overview
+
+```
+Shopper (browser)
+   │
+   ▼
+Next.js storefront ──────────────► Shopify Storefront API (products, cart, customer accounts)
+   │  pages + 3D (public data only)            │
+   │                                           ▼
+   │                                  Shopify checkout ──► PayPal / Razorpay
+   ▼
+Server routes (secrets live here) ───► Shopify Admin API (orders, returns, metafields)
+                                   └─► Email service, optional AI provider
+```
+
+## Rules
+
+1. Shopify is the source of truth for products, inventory, orders, customers and checkout.
+2. Public storefront reads use the Storefront API. Admin API calls run only on the server.
+3. Secrets come from environment variables, validated by `lib/env.ts`, which imports `server-only` so a client
+   component that imports it fails the build.
+4. No database at launch. Wishlists, gift lists and reminders are stored in Shopify customer metafields.
+   A database is added only when a feature genuinely needs one (decision recorded here first).
+5. Webhooks verify Shopify's HMAC signature before doing anything.
+6. Each feature lives in `features/<name>/` with its own components, server code and tests.
+
+## Decisions log
+
+| Date       | Decision                                                                                  | Why                                                                      |
+| ---------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| 2026-12-02 | Headless Next.js storefront over a Shopify theme                                          | The 3D gift-world experience is not practical inside a theme             |
+| 2026-12-02 | Next.js 16 App Router with Cache Components                                               | Current stable release; static pages by default, streaming for live data |
+| 2026-12-02 | Tailwind CSS v4 with CSS-variable design tokens (`styles/tokens.css`)                     | One token source for CSS, Tailwind and 3D materials                      |
+| 2026-12-02 | GSAP for scroll/timeline animation; Framer Motion only for small UI transitions           | Avoid two libraries doing the same job                                   |
+| 2026-12-02 | Provisional fonts: Fraunces (display) and Inter (body), self-hosted via `next/font`       | Free, fast, no requests to Google from shoppers; final pick in Phase 2   |
+| 2026-12-02 | Vitest (unit) + Playwright (browser, desktop and mobile)                                  | Fast logic tests plus real-browser checks                                |
+| 2026-12-02 | Checkout charges in one currency (USD); other currencies are display-only until confirmed | Shopify Payments is not available to India-registered businesses         |
