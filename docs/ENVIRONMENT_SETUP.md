@@ -16,6 +16,8 @@
 | `SHOPIFY_STOREFRONT_API_VERSION`   | Server           | No      | Default `2026-10`; update quarterly with Shopify       |
 | `SHOPIFY_STOREFRONT_PRIVATE_TOKEN` | Server           | **Yes** | Shopify admin → Headless app → Storefront API          |
 | `SHOPIFY_WEBHOOK_SECRET`           | Server           | **Yes** | Shopify admin → Settings → Notifications → Webhooks    |
+| `CLOUDFLARE_ACCOUNT_ID`            | Server           | No      | Cloudflare dashboard (Gift Assistant, free plan)       |
+| `CLOUDFLARE_AI_TOKEN`              | Server           | **Yes** | Cloudflare → My Profile → API Tokens, Workers AI       |
 | `CG_ALLOW_INDEXING`                | Server           | No      | `true` only on the live production site                |
 
 Rules:

@@ -5,6 +5,10 @@ import {
   allProductsQuery,
   collectionQuery,
   pageQuery,
+  articleQuery,
+  finderAllQuery,
+  magazineQuery,
+  finderCollectionQuery,
   predictiveSearchQuery,
   productsByIdQuery,
   shopIdQuery,
@@ -13,6 +17,8 @@ import {
   shopPoliciesQuery,
 } from "@/lib/shopify/queries";
 import type {
+  Article,
+  ArticleSummary,
   CatalogResult,
   Collection,
   Policy,
@@ -22,6 +28,7 @@ import type {
   ShopifyImage,
 } from "@/lib/shopify/types";
 import { pathForCollection } from "@/lib/collections";
+import { intersectById } from "@/features/gift-finder/criteria";
 
 export type SortOption = "featured" | "newest" | "price-asc" | "price-desc";
 
@@ -183,6 +190,67 @@ export async function getCustomerAccountUrl(): Promise<CatalogResult<string>> {
     const id = data.shop.id.split("/").pop();
     if (!id || !/^\d+$/.test(id)) throw new Error("Unexpected shop id from Shopify");
     return `https://shopify.com/${id}/account`;
+  });
+}
+
+/**
+ * Gift Finder results: products in every chosen collection (recipient, occasion) and price band.
+ * Only real, available products; nothing is ranked or described by the site itself.
+ */
+export async function findGifts(
+  handles: string[],
+  filters: { price: { min: number; max?: number } }[],
+  query: string,
+): Promise<CatalogResult<ProductCard[]>> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("products", ...handles.map((h) => `collection:${h}`));
+
+  return fromShopify(async () => {
+    const lists = handles.length
+      ? await Promise.all(
+          handles.map(async (handle) => {
+            const data = await storefrontFetch<{ collection: { products: { nodes: ProductCard[] } } | null }>(
+              finderCollectionQuery,
+              { handle, filters },
+            );
+            return data.collection?.products.nodes ?? [];
+          }),
+        )
+      : [
+          (
+            await storefrontFetch<{ products: { nodes: ProductCard[] } }>(finderAllQuery, {
+              query: query || null,
+            })
+          ).products.nodes,
+        ];
+    return intersectById(lists).filter((p) => p.availableForSale);
+  });
+}
+
+export async function getMagazineArticles(): Promise<CatalogResult<ArticleSummary[]>> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("magazine");
+
+  return fromShopify(async () => {
+    const data = await storefrontFetch<{ blog: { articles: { nodes: ArticleSummary[] } } | null }>(
+      magazineQuery,
+    );
+    return data.blog?.articles.nodes ?? [];
+  });
+}
+
+export async function getArticle(handle: string): Promise<CatalogResult<Article | null>> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("magazine", `article:${handle}`);
+
+  return fromShopify(async () => {
+    const data = await storefrontFetch<{ blog: { articleByHandle: Article | null } | null }>(articleQuery, {
+      handle,
+    });
+    return data.blog?.articleByHandle ?? null;
   });
 }
 

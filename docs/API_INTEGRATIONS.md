@@ -69,6 +69,21 @@ webhooks (JSON) for `Product creation`, `Product update`, `Product deletion`, `C
 `Collection update`, `Collection deletion` and `Inventory level update`, all pointing at
 `https://<site>/api/shopify/webhooks`. Copy the signing key shown there into `SHOPIFY_WEBHOOK_SECRET`.
 
+## Gift Assistant (`features/gift-assistant/`, `lib/ai/workers-ai.ts`)
+
+- Cloudflare Workers AI REST API, free plan (10,000 neurons a day), model `@cf/meta/llama-3.1-8b-instruct-fp8-fast`.
+- Needs `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_AI_TOKEN` (server only). Without them the assistant says it opens soon.
+- Step 1: the AI turns the request into a recipient, occasion, maximum budget and keywords, limited to the site's own choices.
+- Step 2: the site searches Shopify (collections, then keyword search), keeping in-stock gifts within budget.
+- Step 3: the AI picks up to four of those gifts by number and gives a reason. Unknown numbers are dropped;
+  reasons with prices, links, delivery times or guarantees are removed. If step 3 fails, real matches show without reasons.
+- A 429 or error (for example the daily allowance used up) sends shoppers to the quiz Gift Finder.
+
+## Gift Magazine
+
+- Stories come from the Shopify blog with handle `magazine` (Shopify Admin → Content → Blog posts).
+- `/magazine` lists the newest 24; `/magazine/<handle>` shows a story. Cached for an hour.
+
 ## Live store check (2 Dec 2026)
 
 Every query and mutation in `lib/shopify/queries.ts` and `lib/shopify/cart-queries.ts` was run against the real

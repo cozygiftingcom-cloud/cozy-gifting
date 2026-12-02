@@ -19,4 +19,21 @@ describe("readServerEnv", () => {
       expect(message).not.toContain(badValue);
     }
   });
+
+  it("treats blank values copied from the example file as not set", () => {
+    const env = readServerEnv({
+      CLOUDFLARE_ACCOUNT_ID: "",
+      CLOUDFLARE_AI_TOKEN: "",
+      SHOPIFY_WEBHOOK_SECRET: "",
+    });
+    expect(env.CLOUDFLARE_ACCOUNT_ID).toBeUndefined();
+    expect(env.CLOUDFLARE_AI_TOKEN).toBeUndefined();
+  });
+
+  it("rejects a malformed Cloudflare account id without printing it", () => {
+    const badValue = "not-an-account-id";
+    expect(() => readServerEnv({ CLOUDFLARE_ACCOUNT_ID: badValue })).toThrow(
+      "Invalid server environment variables: CLOUDFLARE_ACCOUNT_ID",
+    );
+  });
 });

@@ -84,4 +84,15 @@ Status: ✅ done · 🔄 in progress · ⏳ blocked · ⬜ not started
 | Account link opens the store's sign-in page        | Owner        | ⏳     | Owner clicks "Sign in" once to confirm |
 | Reviews app (e.g. Judge.me free plan)              | Owner        | ⏳     | Decide; reviews only from real buyers  |
 
-## Next: Phase 7 (AI and content; owner approves any paid AI)
+## Phase 7: AI and content
+
+| Task                                                         | Role     | Status | Test                                      |
+| ------------------------------------------------------------ | -------- | ------ | ----------------------------------------- |
+| Quiz Gift Finder (who, occasion, budget), real Shopify gifts | Frontend | ✅     | Unit tests; browser tests; live queries   |
+| AI Gift Assistant on Cloudflare Workers AI (free plan)       | Backend  | ✅     | Unit tests with mocks; browser test       |
+| AI choice: free models only (owner decision)                 | Owner    | ✅     | Cloudflare account and token added        |
+| Live AI test with the owner's Cloudflare account             | QA       | ⏳     | Runs when the cloud session next restarts |
+| Gift Magazine from the Shopify blog "magazine"               | Frontend | ✅     | Live queries; browser test                |
+| First magazine stories written in Shopify                    | Owner    | ⏳     | Shopify Admin → Content → Blog posts      |
+
+## Next: Phase 8 (business and international)

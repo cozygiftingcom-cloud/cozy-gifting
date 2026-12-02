@@ -68,3 +68,18 @@ export type SearchSuggestions = {
   products: ProductCard[];
   collections: { title: string; path: string }[];
 };
+
+/** A Gift Magazine story, written by the owner in Shopify Admin > Content > Blog posts. */
+export type ArticleSummary = {
+  handle: string;
+  title: string;
+  excerpt: string | null;
+  publishedAt: string;
+  image: ShopifyImage | null;
+};
+
+export type Article = ArticleSummary & {
+  contentHtml: string;
+  authorV2: { name: string } | null;
+  seo: { title: string | null; description: string | null } | null;
+};

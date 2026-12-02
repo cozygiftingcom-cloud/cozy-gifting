@@ -59,6 +59,32 @@ export const allProductsQuery = /* GraphQL */ `
   ${productCard}
 `;
 
+/** Gift Finder: a collection's in-stock products, optionally within a price band. */
+export const finderCollectionQuery = /* GraphQL */ `
+  query FinderCollection($handle: String!, $filters: [ProductFilter!]) {
+    collection(handle: $handle) {
+      products(first: 100, filters: $filters) {
+        nodes {
+          ...ProductCardFields
+        }
+      }
+    }
+  }
+  ${productCard}
+`;
+
+/** Gift Finder with no collection chosen: every product, optionally within a price band. */
+export const finderAllQuery = /* GraphQL */ `
+  query FinderAll($query: String) {
+    products(first: 100, query: $query, sortKey: BEST_SELLING) {
+      nodes {
+        ...ProductCardFields
+      }
+    }
+  }
+  ${productCard}
+`;
+
 /** Suggestions while the shopper types. Shopify ranks results and ignores unpublished products. */
 export const predictiveSearchQuery = /* GraphQL */ `
   query PredictiveSearch($query: String!, $limit: Int!) {
@@ -197,6 +223,51 @@ export const shopPoliciesQuery = /* GraphQL */ `
 `;
 
 /** Policies Shopify has no built-in field for are Shopify Pages (Online Store > Pages). */
+/** Gift Magazine: articles in the Shopify blog with handle "magazine", newest first. */
+export const magazineQuery = /* GraphQL */ `
+  query Magazine {
+    blog(handle: "magazine") {
+      articles(first: 24, sortKey: PUBLISHED_AT, reverse: true) {
+        nodes {
+          handle
+          title
+          excerpt
+          publishedAt
+          image {
+            ...ImageFields
+          }
+        }
+      }
+    }
+  }
+  ${image}
+`;
+
+export const articleQuery = /* GraphQL */ `
+  query Article($handle: String!) {
+    blog(handle: "magazine") {
+      articleByHandle(handle: $handle) {
+        handle
+        title
+        excerpt
+        publishedAt
+        contentHtml
+        image {
+          ...ImageFields
+        }
+        authorV2 {
+          name
+        }
+        seo {
+          title
+          description
+        }
+      }
+    }
+  }
+  ${image}
+`;
+
 export const pageQuery = /* GraphQL */ `
   query Page($handle: String!) {
     page(handle: $handle) {
