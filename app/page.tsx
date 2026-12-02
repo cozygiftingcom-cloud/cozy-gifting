@@ -263,20 +263,22 @@ function GiftAssistantTeaser() {
       <Container>
         <div className="border-border bg-bg-elevated grid items-center gap-10 rounded-lg border p-6 sm:p-12 lg:grid-cols-2">
           <div className="flex flex-col items-start gap-5">
-            <Badge tone="luxe">Coming soon</Badge>
             <SectionHeading
               id="assistant-title"
               eyebrow="AI Gift Assistant"
               title="Tell us who it's for. We'll help you find it."
               intro="Share a little about the person, the occasion and your budget, and our gift assistant will suggest ideas from our real catalogue."
             />
+            <Link href={primaryLinks.giftFinder.href} className={buttonStyles({ variant: "primary" })}>
+              Find a gift
+            </Link>
           </div>
           <div aria-hidden="true" className="bg-ivory flex flex-col gap-3 rounded-lg p-6">
             <p className="bg-navy text-white-cool max-w-[80%] self-end rounded-lg rounded-br-sm px-4 py-3 text-sm">
               My sister loves cooking and just moved into her first home.
             </p>
             <p className="bg-bg-elevated text-navy max-w-[80%] rounded-lg rounded-bl-sm px-4 py-3 text-sm shadow-sm">
-              Lovely! What would you like to spend, and when is the occasion?
+              Here are a few gifts from our boutique that suit a new home cook, with a note on each.
             </p>
             <p className="text-fg-muted text-center text-xs">Example conversation</p>
           </div>

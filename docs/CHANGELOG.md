@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+### Phase 7: AI and content (2026-12-02)
+
+- Gift Finder: choose who it's for, the occasion and a budget; results are real, in-stock Shopify gifts and the
+  URL can be shared.
+- AI Gift Assistant: describe the person in your own words and get up to four gifts from the store, each with a
+  short reason. Runs on Cloudflare Workers AI's free plan; when the daily allowance is used up it points to the
+  Gift Finder.
+- Gift Magazine: stories written in Shopify (blog "magazine") appear at /magazine, with their own pages and
+  sitemap entries.
+
 ### Phase 6: Customer features (2026-12-02)
 
 - Search suggestions as you type in the header search: matching searches, collections and gifts from Shopify.

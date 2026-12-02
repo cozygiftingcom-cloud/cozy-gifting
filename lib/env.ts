@@ -18,12 +18,20 @@ const serverEnvSchema = z.object({
   SHOPIFY_STOREFRONT_PRIVATE_TOKEN: z.string().min(1).optional(),
   /** Signing key shown in Shopify Admin > Settings > Notifications > Webhooks. */
   SHOPIFY_WEBHOOK_SECRET: z.string().min(1).optional(),
+  /** Cloudflare Workers AI (free plan) for the Gift Assistant. Both optional: without them the quiz finder is used. */
+  CLOUDFLARE_ACCOUNT_ID: z
+    .string()
+    .regex(/^[a-f0-9]{32}$/, "Use the 32-character Account ID from the Cloudflare dashboard")
+    .optional(),
+  CLOUDFLARE_AI_TOKEN: z.string().min(1).optional(),
 });
 
 export type ServerEnv = z.infer<typeof serverEnvSchema>;
 
 export function readServerEnv(source: Record<string, string | undefined> = process.env): ServerEnv {
-  const parsed = serverEnvSchema.safeParse(source);
+  // Blank lines copied from .env.example ("NAME=") mean "not set", not an invalid value.
+  const present = Object.fromEntries(Object.entries(source).filter(([, value]) => value !== ""));
+  const parsed = serverEnvSchema.safeParse(present);
   if (!parsed.success) {
     const fields = parsed.error.issues.map((i) => i.path.join(".")).join(", ");
     // Never print values, only the names of invalid variables.
