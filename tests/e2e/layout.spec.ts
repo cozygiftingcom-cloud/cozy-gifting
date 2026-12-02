@@ -34,13 +34,11 @@ test.describe("site header and footer", () => {
     await expect(dialog).toBeHidden();
   });
 
-  test("bag shows an honest empty state", async ({ page }) => {
+  test("bag link opens an honest empty bag", async ({ page }) => {
     await page.goto("/");
-    await page.getByRole("button", { name: "Shopping bag" }).click();
-    const dialog = page.getByRole("dialog", { name: "Your bag" });
-    await expect(dialog.getByText("Your bag is empty")).toBeVisible();
-    await page.keyboard.press("Escape");
-    await expect(dialog).toBeHidden();
+    await page.getByRole("link", { name: "Shopping bag" }).click();
+    await expect(page).toHaveURL(/\/cart$/);
+    await expect(page.getByRole("heading", { name: "Your bag is empty" })).toBeVisible();
   });
 
   test("search drawer focuses into a search form", async ({ page }) => {

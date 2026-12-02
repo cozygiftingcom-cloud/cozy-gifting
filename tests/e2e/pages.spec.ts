@@ -59,7 +59,7 @@ test.describe("core pages", () => {
     await expect(page.getByRole("button", { name: "Sold out" })).toBeDisabled();
     await page.getByRole("button", { name: "Small" }).click();
     await expect(page.getByRole("button", { name: "Add to bag" })).toBeDisabled();
-    await expect(page.getByText("Ordering opens when our checkout goes live.")).toBeVisible();
+    await expect(page.getByText("this sample can't be added to the bag")).toBeVisible();
   });
 
   test("no horizontal scrolling on core pages", async ({ page }) => {

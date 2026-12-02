@@ -40,3 +40,6 @@ Server routes (secrets live here) ───► Shopify Admin API (orders, return
 | 2026-12-02 | Catalogue reads return a "not-connected" status instead of throwing or faking data        | Pages stay honest before Shopify is linked                               |
 | 2026-12-02 | `proxy.ts` returns 404 for unknown collection, occasion, recipient and policy slugs       | Streamed pages can't change status after they start; avoids soft 404s    |
 | 2026-12-02 | Policy text lives in Shopify (built-in policies + Pages)                                  | Owner edits legal text in Shopify Admin; the site never invents it       |
+| 2026-12-02 | Cart in Shopify's Cart API, id in an httpOnly cookie; checkout on Shopify's checkout      | No card data on our servers; Shopify handles tax, shipping and payment   |
+| 2026-12-02 | Webhook route verifies HMAC, then refreshes cache tags                                    | Catalogue changes appear within seconds without rebuilding               |
+| 2026-12-02 | Store currency USD (owner decision)                                                       | Single checkout currency for US/UK/AU/CA buyers without Shopify Payments |

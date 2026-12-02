@@ -3,7 +3,7 @@ import { VariantPicker } from "@/components/catalog/variant-picker";
 import type { Product } from "@/lib/shopify/types";
 
 /** Product page body. All content (text, images, prices, stock) comes from Shopify. */
-export function ProductDetails({ product }: { product: Product }) {
+export function ProductDetails({ product, purchasable = true }: { product: Product; purchasable?: boolean }) {
   const images = product.images.length
     ? product.images
     : product.featuredImage
@@ -39,7 +39,7 @@ export function ProductDetails({ product }: { product: Product }) {
           ) : null}
           <h1 className="font-display text-navy text-3xl leading-tight sm:text-4xl">{product.title}</h1>
         </div>
-        <VariantPicker product={product} />
+        <VariantPicker product={product} purchasable={purchasable} />
         {product.descriptionHtml ? (
           <div
             className="prose-cg border-border text-fg flex flex-col gap-3 border-t pt-6"

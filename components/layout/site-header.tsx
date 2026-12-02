@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Logo } from "@/components/brand/logo";
 import { MegaMenu, MegaMenuLink } from "@/components/layout/mega-menu";
 import { Drawer } from "@/components/ui/drawer";
@@ -17,12 +17,13 @@ import {
 import { brand } from "@/lib/brand";
 import { categories, occasions, primaryLinks, recipients } from "@/lib/navigation";
 
-type Panel = "menu" | "search" | "cart" | null;
+type Panel = "menu" | "search" | null;
 
 const iconButton =
   "grid size-11 place-items-center rounded-full text-navy hover:bg-silver-30 focus-visible:bg-silver-30";
 
-export function SiteHeader() {
+/** `bagCount` is a server-rendered badge slot, so the header can stay a client component. */
+export function SiteHeader({ bagCount }: { bagCount?: ReactNode }) {
   const [panel, setPanel] = useState<Panel>(null);
   const close = () => setPanel(null);
 
@@ -118,14 +119,10 @@ export function SiteHeader() {
           <Link href="/wishlist" className={`${iconButton} hidden sm:grid`} aria-label="Wishlist">
             <HeartIcon className="size-5" />
           </Link>
-          <button
-            type="button"
-            className={iconButton}
-            aria-label="Shopping bag"
-            onClick={() => setPanel("cart")}
-          >
+          <Link href="/cart" className={`${iconButton} relative`} aria-label="Shopping bag">
             <BagIcon className="size-5" />
-          </button>
+            {bagCount}
+          </Link>
         </div>
       </div>
 
@@ -149,20 +146,6 @@ export function SiteHeader() {
             Search results come from the live catalogue once the store is connected.
           </p>
         </form>
-      </Drawer>
-
-      <Drawer open={panel === "cart"} onClose={close} title="Your bag">
-        <div className="flex flex-col items-center gap-4 py-12 text-center">
-          <BagIcon className="text-gold size-10" />
-          <p className="font-display text-navy text-xl">Your bag is empty</p>
-          <Link
-            href={primaryLinks.allGifts.href}
-            onClick={close}
-            className="text-blue text-sm font-medium underline-offset-4 hover:underline"
-          >
-            Explore all gifts
-          </Link>
-        </div>
       </Drawer>
     </header>
   );

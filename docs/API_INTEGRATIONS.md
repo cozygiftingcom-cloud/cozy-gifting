@@ -46,3 +46,30 @@ The full list is generated from `lib/collections.ts`.
 Privacy, Terms, Shipping and Returns & Refund come from Shopify Admin > Settings > Policies. Cancellation and
 Cookie policies are Shopify Pages with handles `cancellation-policy` and `cookies-policy`. The site never
 writes policy text itself.
+
+## Cart and checkout (`lib/shopify/cart.ts`, `features/cart/`)
+
+- The cart lives in Shopify (Storefront Cart API). The site keeps only its id, in an httpOnly `cg_cart` cookie
+  (14 days).
+- Server actions `addToCart` and `updateCartLine` validate input with zod (Shopify IDs, quantity 0–20) and pass
+  the shopper's IP as `Shopify-Storefront-Buyer-IP`, as Shopify asks for private-token requests.
+- "Checkout securely" sends the shopper to `cart.checkoutUrl`: Shopify's own checkout. Card details never touch
+  this site.
+- **Before launch:** Shopify currently builds checkout links on `cozygifting.com`. When the headless site takes
+  that domain, set Shopify's checkout to a subdomain (e.g. `checkout.cozygifting.com`) so checkout keeps working.
+
+## Webhooks (`app/api/shopify/webhooks/route.ts`)
+
+Shopify calls `POST /api/shopify/webhooks` on product, collection and inventory changes. The route verifies the
+`X-Shopify-Hmac-Sha256` signature with `SHOPIFY_WEBHOOK_SECRET` (timing-safe) before reading anything, then
+refreshes the matching cache tags. Without the secret it answers 503; a bad signature gets 401.
+
+Set up once the site has a public URL (Phase 10): Shopify admin → Settings → Notifications → Webhooks → create
+webhooks (JSON) for `Product creation`, `Product update`, `Product deletion`, `Collection creation`,
+`Collection update`, `Collection deletion` and `Inventory level update`, all pointing at
+`https://<site>/api/shopify/webhooks`. Copy the signing key shown there into `SHOPIFY_WEBHOOK_SECRET`.
+
+## Live store check (2 Dec 2026)
+
+Every query and mutation in `lib/shopify/queries.ts` and `lib/shopify/cart-queries.ts` was run against the real
+store and accepted by Shopify's schema.

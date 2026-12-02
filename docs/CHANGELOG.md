@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### Phase 4: Shopify connection (2026-12-02)
+
+- Site connected to the live Shopify store through the Headless channel; all queries verified against it.
+- Working bag: add to bag from product pages, change quantities, remove, subtotal, bag count in the header, and
+  hand-off to Shopify's secure checkout.
+- Signed webhook endpoint that refreshes products and collections when they change in Shopify.
+- Sitemap includes every product published to the storefront.
+
 ### Phase 3: Core storefront pages (2026-12-02)
 
 - Collection, occasion and recipient pages with sorting, reading Shopify collections; "arriving soon" state until the store is connected.

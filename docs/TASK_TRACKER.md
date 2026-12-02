@@ -49,7 +49,17 @@ Status: ✅ done · 🔄 in progress · ⏳ blocked · ⬜ not started
 | Policy pages (text from Shopify)         | Frontend    | ✅     | Browser test                   |
 | Owner review                             | Owner       | ⏳     | Screenshots                    |
 
-## Next: Phase 4 (Shopify)
+## Phase 4: Shopify connection
 
-Needs a Shopify store on the Basic plan and Headless app keys. Then: real products, cart and checkout hand-off,
-webhook revalidation.
+| Task                                | Role        | Status | Test                                      |
+| ----------------------------------- | ----------- | ------ | ----------------------------------------- |
+| Store connected (Headless channel)  | Owner       | ✅     | Live queries                              |
+| Queries verified against live store | Backend/API | ✅     | Live check                                |
+| Bag and checkout hand-off           | Frontend    | ✅     | Live smoke test; full test needs products |
+| Webhook refresh (HMAC verified)     | Backend/API | ✅     | Unit tests                                |
+| Store currency → USD                | Owner       | ⏳     | Owner changes in Shopify                  |
+| Store name, policies                | Owner       | ⏳     | Shopify Settings                          |
+| Products added in Shopify           | Owner       | ⏳     | Needed to test add-to-bag end to end      |
+| Webhooks registered                 | Owner       | ⏳     | Needs public site URL (Phase 10)          |
+
+## Next: Phase 5 (3D experience)
