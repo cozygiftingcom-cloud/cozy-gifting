@@ -6,16 +6,7 @@ import { Logo } from "@/components/brand/logo";
 import { MegaMenu, MegaMenuLink } from "@/components/layout/mega-menu";
 import { SearchBox } from "@/components/search/search-box";
 import { Drawer } from "@/components/ui/drawer";
-import {
-  BagIcon,
-  ChevronDownIcon,
-  GlobeIcon,
-  HeartIcon,
-  MenuIcon,
-  SearchIcon,
-  UserIcon,
-} from "@/components/ui/icons";
-import { brand } from "@/lib/brand";
+import { BagIcon, ChevronDownIcon, HeartIcon, MenuIcon, SearchIcon, UserIcon } from "@/components/ui/icons";
 import { categories, occasions, primaryLinks, recipients } from "@/lib/navigation";
 
 type Panel = "menu" | "search" | null;
@@ -23,8 +14,8 @@ type Panel = "menu" | "search" | null;
 const iconButton =
   "grid size-11 place-items-center rounded-full text-navy hover:bg-silver-30 focus-visible:bg-silver-30";
 
-/** `bagCount` is a server-rendered badge slot, so the header can stay a client component. */
-export function SiteHeader({ bagCount }: { bagCount?: ReactNode }) {
+/** `bagCount` and `country` are server-rendered slots, so the header can stay a client component. */
+export function SiteHeader({ bagCount, country }: { bagCount?: ReactNode; country?: ReactNode }) {
   const [panel, setPanel] = useState<Panel>(null);
   const close = () => setPanel(null);
 
@@ -110,7 +101,7 @@ export function SiteHeader({ bagCount }: { bagCount?: ReactNode }) {
         </nav>
 
         <div className="flex items-center gap-1">
-          <LocaleSelector className="hidden xl:flex" />
+          <div className="hidden xl:flex">{country}</div>
           <button type="button" className={iconButton} aria-label="Search" onClick={() => setPanel("search")}>
             <SearchIcon className="size-5" />
           </button>
@@ -129,38 +120,13 @@ export function SiteHeader({ bagCount }: { bagCount?: ReactNode }) {
 
       <Drawer open={panel === "menu"} onClose={close} title="Menu" side="left">
         <MobileMenu onNavigate={close} />
+        <div className="border-border mt-8 flex border-t pt-6">{country}</div>
       </Drawer>
 
       <Drawer open={panel === "search"} onClose={close} title="Search">
         <SearchBox onNavigate={close} />
       </Drawer>
     </header>
-  );
-}
-
-/** Currency and language selection. Activated with Shopify Markets in Phase 8. */
-function LocaleSelector({ className }: { className?: string }) {
-  return (
-    <div className={`${className ?? ""} text-fg-muted items-center gap-1 text-sm`}>
-      <GlobeIcon className="size-4" />
-      <label className="sr-only" htmlFor="currency">
-        Currency
-      </label>
-      <select
-        id="currency"
-        disabled
-        title="Currency selection is enabled when international markets go live"
-        className="cursor-not-allowed bg-transparent pr-1 text-sm"
-        defaultValue="USD"
-      >
-        {brand.markets.map((m) => (
-          <option key={m.currency} value={m.currency}>
-            {m.currency}
-          </option>
-        ))}
-      </select>
-      <ChevronDownIcon className="size-3 opacity-0" />
-    </div>
   );
 }
 

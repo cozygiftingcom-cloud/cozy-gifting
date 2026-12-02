@@ -4,6 +4,7 @@ import Link from "next/link";
 import { EmptyState } from "@/components/catalog/empty-state";
 import { buttonStyles } from "@/components/ui";
 import { LineQuantity } from "@/features/cart/line-quantity";
+import { currencyName } from "@/features/locale/countries";
 import { formatMoney } from "@/lib/money";
 import { getCart } from "@/lib/shopify/cart";
 import { ShopifyNotConfiguredError } from "@/lib/shopify/client";
@@ -73,7 +74,11 @@ export async function CartView() {
           <span>Subtotal</span>
           <span>{formatMoney(cart.cost.subtotalAmount)}</span>
         </div>
-        <p className="text-fg-muted text-sm">Shipping and taxes are calculated at checkout.</p>
+        <p className="text-fg-muted text-sm">
+          Shipping and taxes are calculated at checkout. You&apos;ll be charged in{" "}
+          {currencyName(cart.cost.subtotalAmount.currencyCode)}; if your card uses another currency, your bank
+          converts it.
+        </p>
         <a href={cart.checkoutUrl} className={buttonStyles({ variant: "luxe", size: "lg" })}>
           Checkout securely
         </a>

@@ -1,7 +1,10 @@
 import "server-only";
 import { cookies, headers } from "next/headers";
 import { storefrontFetch } from "@/lib/shopify/client";
+import { getCountry } from "@/features/locale/country";
+import type { MarketCountry } from "@/lib/brand";
 import {
+  cartBuyerIdentityUpdateMutation,
   cartCreateMutation,
   cartLinesAddMutation,
   cartLinesRemoveMutation,
@@ -88,7 +91,7 @@ export async function addLine(merchandiseId: string, quantity: number): Promise<
   const lines = [{ merchandiseId, quantity }];
   const existing = await getCart();
   if (existing) return mutate("cartLinesAdd", cartLinesAddMutation, { cartId: existing.id, lines });
-  const cart = await mutate("cartCreate", cartCreateMutation, { lines });
+  const cart = await mutate("cartCreate", cartCreateMutation, { lines, country: await getCountry() });
   await rememberCart(cart.id);
   return cart;
 }
@@ -99,4 +102,11 @@ export async function updateLine(lineId: string, quantity: number): Promise<Cart
   return quantity > 0
     ? mutate("cartLinesUpdate", cartLinesUpdateMutation, { cartId: id, lines: [{ id: lineId, quantity }] })
     : mutate("cartLinesRemove", cartLinesRemoveMutation, { cartId: id, lineIds: [lineId] });
+}
+
+/** Updates the delivery country on the shopper's bag, if they have one. */
+export async function setCartCountry(country: MarketCountry): Promise<void> {
+  const id = await cartId();
+  if (!id) return;
+  await mutate("cartBuyerIdentityUpdate", cartBuyerIdentityUpdateMutation, { cartId: id, country });
 }

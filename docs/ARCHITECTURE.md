@@ -47,6 +47,8 @@ Server routes (secrets live here) ───► Shopify Admin API (orders, return
 | 2026-12-02 | Product 3D models come from Shopify media (GLB), viewed with three.js's own loader           | Owner uploads models in Shopify Admin; no extra paid service or library     |
 | 2026-12-02 | Wishlist stored in the browser as product ids; details re-read from Shopify                  | Works without an account, never shows stale prices; account sync later      |
 | 2026-12-02 | Accounts and order tracking use Shopify's hosted customer accounts                           | No passwords or order data on our servers; free; live tracking from Shopify |
+| 2026-12-02 | "Ship to" country in an httpOnly cookie, sent to Shopify as the cart's buyer country         | Checkout opens in the right country; prices stay in the store currency      |
+| 2026-12-02 | Corporate quotes open the shopper's email app (mailto) to the support inbox                  | Free, no third party sees enquiries, no email sending on our servers        |
 | 2026-12-02 | Search suggestions through a cached `/api/search/suggest` route (Shopify predictive search)  | Token stays on the server; results cached for a minute                      |
 | 2026-12-02 | Gift Assistant on Cloudflare Workers AI free plan (owner: "use free models")                 | ₹0; free-plan requests fail instead of billing                              |
 | 2026-12-02 | AI never writes product data: it reads the request, the site searches Shopify, AI only picks | No invented products, prices or promises; reasons are filtered              |

@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { Price } from "@/components/catalog/price";
 import { AddToCart } from "@/features/cart/add-to-cart";
+import { currencyName } from "@/features/locale/countries";
 import type { Product } from "@/lib/shopify/types";
 import { cn } from "@/lib/utils/cn";
 
@@ -30,14 +31,18 @@ export function VariantPicker({
   return (
     <div className="flex flex-col gap-6">
       {variant ? (
-        <p className="flex items-baseline gap-3">
-          <Price min={variant.price} className="text-navy text-2xl" />
-          {variant.compareAtPrice && Number(variant.compareAtPrice.amount) > Number(variant.price.amount) ? (
-            <s className="text-fg-muted">
-              <Price min={variant.compareAtPrice} />
-            </s>
-          ) : null}
-        </p>
+        <div className="flex flex-col gap-1">
+          <p className="flex items-baseline gap-3">
+            <Price min={variant.price} className="text-navy text-2xl" />
+            {variant.compareAtPrice &&
+            Number(variant.compareAtPrice.amount) > Number(variant.price.amount) ? (
+              <s className="text-fg-muted">
+                <Price min={variant.compareAtPrice} />
+              </s>
+            ) : null}
+          </p>
+          <p className="text-fg-muted text-sm">Charged in {currencyName(variant.price.currencyCode)}.</p>
+        </div>
       ) : (
         <p className="text-fg-muted">This combination isn&apos;t available.</p>
       )}
