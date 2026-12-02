@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { categoryListings, occasionListings, recipientListings } from "@/lib/collections";
+import { getCollection } from "@/lib/shopify/catalog";
 import { siteUrl } from "@/lib/site-url";
 
 const contentPaths = [
@@ -12,9 +13,11 @@ const contentPaths = [
   ...["privacy", "terms", "shipping", "returns", "cancellation", "cookies"].map((p) => `/policies/${p}`),
 ];
 
-/** Public, indexable pages. Product URLs are added from Shopify in Phase 4. */
-export default function sitemap(): MetadataRoute.Sitemap {
+/** Public, indexable pages, including every product published to the storefront. */
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = siteUrl();
+  const catalogue = await getCollection("all");
+  const products = catalogue.status === "ok" ? (catalogue.data?.products ?? []) : [];
   return [
     { url: `${base}/`, changeFrequency: "weekly", priority: 1 },
     ...[...categoryListings, ...occasionListings, ...recipientListings].map((l) => ({
@@ -23,5 +26,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     })),
     ...contentPaths.map((p) => ({ url: `${base}${p}`, changeFrequency: "monthly" as const, priority: 0.5 })),
+    ...products.map((p) => ({
+      url: `${base}/products/${p.handle}`,
+      changeFrequency: "weekly" as const,
+      priority: 0.7,
+    })),
   ];
 }

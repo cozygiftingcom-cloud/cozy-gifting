@@ -30,7 +30,7 @@ type GraphQLResponse<T> = {
 export async function storefrontFetch<T>(
   query: string,
   variables: Record<string, unknown> = {},
-  options: { env?: ServerEnv; fetchImpl?: typeof fetch } = {},
+  options: { env?: ServerEnv; fetchImpl?: typeof fetch; headers?: Record<string, string> } = {},
 ): Promise<T> {
   const env = options.env ?? readServerEnv();
   const fetchImpl = options.fetchImpl ?? fetch;
@@ -44,6 +44,7 @@ export async function storefrontFetch<T>(
     headers: {
       "Content-Type": "application/json",
       "Shopify-Storefront-Private-Token": env.SHOPIFY_STOREFRONT_PRIVATE_TOKEN,
+      ...options.headers,
     },
     body: JSON.stringify({ query, variables }),
   });

@@ -16,6 +16,8 @@ const serverEnvSchema = z.object({
     .regex(/^\d{4}-\d{2}$/, "Format: YYYY-MM")
     .default("2026-10"),
   SHOPIFY_STOREFRONT_PRIVATE_TOKEN: z.string().min(1).optional(),
+  /** Signing key shown in Shopify Admin > Settings > Notifications > Webhooks. */
+  SHOPIFY_WEBHOOK_SECRET: z.string().min(1).optional(),
 });
 
 export type ServerEnv = z.infer<typeof serverEnvSchema>;

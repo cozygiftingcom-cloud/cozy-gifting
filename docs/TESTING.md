@@ -8,7 +8,8 @@
 | Lint / format | ESLint, Prettier | `npm run lint`, `npm run format:check` |               |
 
 Browser tests run against a production build on two profiles: desktop Chrome and a Pixel 7 phone.
-Run `npm run build` first.
+Run `npm run build` first. Browser tests cover the "store not connected" state, as in CI; in the cloud
+container, build with the Shopify variables unset (`env -u SHOPIFY_STORE_DOMAIN -u SHOPIFY_STOREFRONT_PRIVATE_TOKEN npm run build`).
 
 Rules:
 
@@ -29,3 +30,6 @@ Rules:
 | 2026-12-02 | Phase 3 unit               | 15 passed                                |
 | 2026-12-02 | Phase 3 browser            | 38 passed, 4 skipped (device-specific)   |
 | 2026-12-02 | Phase 3 lint, types, build | Clean                                    |
+| 2026-12-02 | Phase 4 unit               | 20 passed                                |
+| 2026-12-02 | Phase 4 browser            | 38 passed, 4 skipped (device-specific)   |
+| 2026-12-02 | Phase 4 live store smoke   | Pages, bag, search, policies: OK         |

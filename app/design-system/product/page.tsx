@@ -56,7 +56,7 @@ export default function ProductSpecimenPage() {
             Shopify.
           </p>
         </div>
-        <ProductDetails product={specimen} />
+        <ProductDetails product={specimen} purchasable={false} />
       </Container>
     </main>
   );

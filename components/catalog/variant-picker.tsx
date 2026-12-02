@@ -2,12 +2,18 @@
 
 import { useMemo, useState } from "react";
 import { Price } from "@/components/catalog/price";
-import { Button } from "@/components/ui";
+import { AddToCart } from "@/features/cart/add-to-cart";
 import type { Product } from "@/lib/shopify/types";
 import { cn } from "@/lib/utils/cn";
 
 /** Option buttons (e.g. colour, size), live price and availability for the chosen variant. */
-export function VariantPicker({ product }: { product: Pick<Product, "options" | "variants"> }) {
+export function VariantPicker({
+  product,
+  purchasable = true,
+}: {
+  product: Pick<Product, "options" | "variants">;
+  purchasable?: boolean;
+}) {
   const firstAvailable = product.variants.find((v) => v.availableForSale) ?? product.variants[0];
   const [selected, setSelected] = useState<Record<string, string>>(() =>
     Object.fromEntries(firstAvailable?.selectedOptions.map((o) => [o.name, o.value]) ?? []),
@@ -65,12 +71,7 @@ export function VariantPicker({ product }: { product: Pick<Product, "options" | 
         </fieldset>
       ))}
 
-      <div className="flex flex-col gap-2">
-        <Button variant="luxe" size="lg" disabled className="w-full sm:w-auto">
-          {variant && !variant.availableForSale ? "Sold out" : "Add to bag"}
-        </Button>
-        <p className="text-fg-muted text-sm">Ordering opens when our checkout goes live.</p>
-      </div>
+      <AddToCart variantId={variant?.id} available={!!variant?.availableForSale} enabled={purchasable} />
     </div>
   );
 }
