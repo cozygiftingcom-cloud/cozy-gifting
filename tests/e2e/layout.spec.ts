@@ -68,6 +68,8 @@ test.describe("homepage honesty", () => {
     expect(text).not.toMatch(/[$£€]\s?\d/);
     expect(text).not.toMatch(/★|out of 5|\d+ reviews/i);
     await expect(page.getByText("we don't have reviews yet", { exact: false })).toBeVisible();
-    await expect(page.getByRole("button", { name: "Subscribe" })).toBeDisabled();
+    // Without the Shopify Admin token there is no sign-up form that could silently drop emails.
+    await expect(page.getByRole("button", { name: "Subscribe" })).toHaveCount(0);
+    await expect(page.getByText("Sign-ups open when we launch.")).toBeVisible();
   });
 });

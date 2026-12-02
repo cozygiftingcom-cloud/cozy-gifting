@@ -4,6 +4,8 @@ import { SectionHeading } from "@/components/home/section-heading";
 import { Container } from "@/components/layout/container";
 import { Badge, buttonStyles } from "@/components/ui";
 import { ArrowRightIcon } from "@/components/ui/icons";
+import { NewsletterForm } from "@/features/newsletter/newsletter-form";
+import { newsletterEnabled } from "@/features/newsletter/subscribe";
 import { brand } from "@/lib/brand";
 import { cacheLife } from "next/cache";
 import { categoryTiles, featuredCollections, homeOccasions, spotlightFor } from "@/lib/home-content";
@@ -409,7 +411,7 @@ function Reviews() {
   );
 }
 
-/** Newsletter sign-up. Disabled until email marketing is set up (Phase 9). */
+/** Newsletter sign-up, saved in Shopify. Shows a note instead until the Admin token is set. */
 function Newsletter() {
   return (
     <section aria-labelledby="newsletter-title" className="bg-white-cool py-20">
@@ -420,30 +422,11 @@ function Newsletter() {
           title="Gift ideas, delivered occasionally"
           intro="Seasonal gift guides and new arrivals, without the clutter."
         />
-        <form className="flex flex-col gap-3" aria-describedby="newsletter-note">
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <label htmlFor="newsletter-email" className="sr-only">
-              Email address
-            </label>
-            <input
-              id="newsletter-email"
-              type="email"
-              placeholder="Your email address"
-              disabled
-              className="border-silver bg-bg-elevated h-12 flex-1 rounded-full border px-5 disabled:cursor-not-allowed"
-            />
-            <button
-              type="submit"
-              disabled
-              className={cn(buttonStyles(), "h-12 disabled:cursor-not-allowed disabled:opacity-50")}
-            >
-              Subscribe
-            </button>
-          </div>
-          <p id="newsletter-note" className="text-fg-muted text-sm">
-            Sign-ups open when we launch.
-          </p>
-        </form>
+        {newsletterEnabled() ? (
+          <NewsletterForm />
+        ) : (
+          <p className="text-fg-muted text-sm">Sign-ups open when we launch.</p>
+        )}
       </Container>
     </section>
   );
