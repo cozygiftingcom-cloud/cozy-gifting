@@ -1,0 +1,236 @@
+{
+  "node": {
+    "60bdee2597638c204e85b3ebf0c240230fcefee071": {
+      "workers": {
+        "app/_not-found/page": {
+          "moduleId": 64001,
+          "async": false
+        },
+        "app/about/page": {
+          "moduleId": 18446,
+          "async": false
+        },
+        "app/account/page": {
+          "moduleId": 24558,
+          "async": false
+        },
+        "app/cart/page": {
+          "moduleId": 86313,
+          "async": false
+        },
+        "app/collections/[handle]/page": {
+          "moduleId": 65603,
+          "async": false
+        },
+        "app/contact/page": {
+          "moduleId": 68712,
+          "async": false
+        },
+        "app/corporate/page": {
+          "moduleId": 38141,
+          "async": false
+        },
+        "app/design-system/brand/page": {
+          "moduleId": 85379,
+          "async": false
+        },
+        "app/design-system/page": {
+          "moduleId": 76717,
+          "async": false
+        },
+        "app/design-system/product/page": {
+          "moduleId": 75325,
+          "async": false
+        },
+        "app/faq/page": {
+          "moduleId": 31282,
+          "async": false
+        },
+        "app/gift-finder/page": {
+          "moduleId": 53664,
+          "async": false
+        },
+        "app/magazine/[handle]/page": {
+          "moduleId": 91418,
+          "async": false
+        },
+        "app/magazine/page": {
+          "moduleId": 406,
+          "async": false
+        },
+        "app/occasions/[slug]/page": {
+          "moduleId": 8977,
+          "async": false
+        },
+        "app/page": {
+          "moduleId": 62958,
+          "async": false
+        },
+        "app/policies/[slug]/page": {
+          "moduleId": 75446,
+          "async": false
+        },
+        "app/products/[handle]/page": {
+          "moduleId": 59933,
+          "async": false
+        },
+        "app/recipients/[slug]/page": {
+          "moduleId": 61854,
+          "async": false
+        },
+        "app/search/page": {
+          "moduleId": 62069,
+          "async": false
+        },
+        "app/track-order/page": {
+          "moduleId": 51338,
+          "async": false
+        },
+        "app/wishlist/page": {
+          "moduleId": 68059,
+          "async": false
+        },
+        "app/wishlist/shared/page": {
+          "moduleId": 9850,
+          "async": false
+        }
+      },
+      "filename": "features/cart/actions.ts",
+      "exportedName": "updateCartLine"
+    },
+    "40189af07486a714fc03106236b6c8294d90e34b39": {
+      "workers": {
+        "app/_not-found/page": {
+          "moduleId": 64001,
+          "async": false
+        },
+        "app/about/page": {
+          "moduleId": 18446,
+          "async": false
+        },
+        "app/account/page": {
+          "moduleId": 24558,
+          "async": false
+        },
+        "app/cart/page": {
+          "moduleId": 86313,
+          "async": false
+        },
+        "app/collections/[handle]/page": {
+          "moduleId": 65603,
+          "async": false
+        },
+        "app/contact/page": {
+          "moduleId": 68712,
+          "async": false
+        },
+        "app/corporate/page": {
+          "moduleId": 38141,
+          "async": false
+        },
+        "app/design-system/brand/page": {
+          "moduleId": 85379,
+          "async": false
+        },
+        "app/design-system/page": {
+          "moduleId": 76717,
+          "async": false
+        },
+        "app/design-system/product/page": {
+          "moduleId": 75325,
+          "async": false
+        },
+        "app/faq/page": {
+          "moduleId": 31282,
+          "async": false
+        },
+        "app/gift-finder/page": {
+          "moduleId": 53664,
+          "async": false
+        },
+        "app/magazine/[handle]/page": {
+          "moduleId": 91418,
+          "async": false
+        },
+        "app/magazine/page": {
+          "moduleId": 406,
+          "async": false
+        },
+        "app/occasions/[slug]/page": {
+          "moduleId": 8977,
+          "async": false
+        },
+        "app/page": {
+          "moduleId": 62958,
+          "async": false
+        },
+        "app/policies/[slug]/page": {
+          "moduleId": 75446,
+          "async": false
+        },
+        "app/products/[handle]/page": {
+          "moduleId": 59933,
+          "async": false
+        },
+        "app/recipients/[slug]/page": {
+          "moduleId": 61854,
+          "async": false
+        },
+        "app/search/page": {
+          "moduleId": 62069,
+          "async": false
+        },
+        "app/track-order/page": {
+          "moduleId": 51338,
+          "async": false
+        },
+        "app/wishlist/page": {
+          "moduleId": 68059,
+          "async": false
+        },
+        "app/wishlist/shared/page": {
+          "moduleId": 9850,
+          "async": false
+        }
+      },
+      "filename": "features/locale/actions.ts",
+      "exportedName": "chooseCountry"
+    },
+    "60b703253829f5ef72a9052f750e240c9e0a7f82da": {
+      "workers": {
+        "app/page": {
+          "moduleId": 62958,
+          "async": false
+        }
+      },
+      "filename": "features/newsletter/actions.ts",
+      "exportedName": "joinNewsletter"
+    },
+    "609b2d27adb6accc72dd12ce26e5bc32cbcc60e5f6": {
+      "workers": {
+        "app/design-system/product/page": {
+          "moduleId": 75325,
+          "async": false
+        },
+        "app/products/[handle]/page": {
+          "moduleId": 59933,
+          "async": false
+        }
+      },
+      "filename": "features/cart/actions.ts",
+      "exportedName": "addToCart"
+    },
+    "60120f9f8333c3e3a9543496acf823db9c744dad19": {
+      "workers": {
+        "app/gift-finder/page": {
+          "moduleId": 53664,
+          "async": false
+        }
+      },
+      "filename": "features/gift-assistant/actions.ts",
+      "exportedName": "askGiftAssistant"
+    }
+  },
+  "edge": {},
+  "encryptionKey": "zlBWOOSKR0jyoTdJ6CLbWkxDHzLvoRGNlOTSL1HSbqw="
+}
