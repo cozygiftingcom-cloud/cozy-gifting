@@ -103,7 +103,7 @@ Status: ✅ done · 🔄 in progress · ⏳ blocked · ⬜ not started
 | Delivery country passed to the Shopify bag and checkout         | Backend  | ✅     | Typed mutation; live test when store is back  |
 | "Charged in US dollars" notes on product and bag pages          | Frontend | ✅     | Shows Shopify's own currency code             |
 | Corporate quote request form (opens the shopper's email app)    | Frontend | ✅     | Unit tests; shown once a support email is set |
-| Public support email address                                    | Owner    | ⏳     | Owner confirms the address to publish         |
+| Public support email address                                    | Owner    | ✅     | Shown on Contact and Corporate pages          |
 | Storefront API access restored (Shopify answered access denied) | Owner    | ⏳     | Shopify Admin → Headless → Storefront API     |
 | Payments: PayPal Business India application                     | Owner    | ⏳     | Owner applies in Shopify Settings → Payments  |
 | Supplier apps chosen per supplier                               | Owner    | ⏳     | No fabricated integrations                    |

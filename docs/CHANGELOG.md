@@ -8,7 +8,7 @@
   is remembered and passed to Shopify, so checkout opens with that country selected.
 - Product and bag pages say which currency the shopper is charged in, straight from Shopify.
 - Corporate gifting: a quote request form that opens the shopper's email app with the enquiry filled in. It
-  appears once the support email address is confirmed.
+  goes to the support inbox, which the Contact page now shows too.
 
 ### Phase 7: AI and content (2026-12-02)
 

@@ -46,3 +46,10 @@ test.describe("ship-to country", () => {
     await expect(shipTo(page.getByRole("banner"))).toHaveValue("US");
   });
 });
+
+test("corporate page offers a quote request that opens the email app", async ({ page }) => {
+  await page.goto("/corporate");
+  await expect(page.getByRole("heading", { name: "Request a quote" })).toBeVisible();
+  await page.getByRole("button", { name: "Open my email app" }).click();
+  await expect(page.getByText("Please enter your name.")).toBeVisible();
+});
