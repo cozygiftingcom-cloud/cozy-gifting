@@ -34,7 +34,7 @@ export default function GiftFinderPage({ searchParams }: PageProps<"/gift-finder
       <Container className="flex flex-col gap-12 py-12">
         <GiftAssistant />
         <h2 className="font-display text-navy text-2xl">Or choose step by step</h2>
-        <Suspense fallback={<FinderForm criteria={parseCriteria({})} />}>
+        <Suspense fallback={<FinderForm criteria={parseCriteria({})} loading />}>
           {searchParams.then((params) => {
             const criteria = parseCriteria(params);
             return (
@@ -51,9 +51,10 @@ export default function GiftFinderPage({ searchParams }: PageProps<"/gift-finder
 }
 
 /** A plain GET form: works before JavaScript loads, and results have shareable URLs. */
-function FinderForm({ criteria }: { criteria: FinderCriteria }) {
+function FinderForm({ criteria, loading }: { criteria: FinderCriteria; loading?: boolean }) {
+  // The placeholder form is swapped for the real one as soon as the URL's choices are read.
   return (
-    <form action="/gift-finder" className="flex flex-col gap-8">
+    <form action="/gift-finder" aria-busy={loading || undefined} className="flex flex-col gap-8">
       <Choices
         legend="Who is it for?"
         name="who"

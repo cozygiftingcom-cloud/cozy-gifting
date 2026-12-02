@@ -3,13 +3,26 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ProductDetails } from "@/components/catalog/product-details";
 import { Container } from "@/components/layout/container";
+import { jsonLd, productData } from "@/lib/seo/structured-data";
 import { getProduct } from "@/lib/shopify/catalog";
+import { siteUrl } from "@/lib/site-url";
 
 export async function generateMetadata({ params }: PageProps<"/products/[handle]">): Promise<Metadata> {
   const result = await getProduct((await params).handle);
   if (result.status !== "ok" || !result.data) return {};
   const p = result.data;
-  return { title: p.seo.title ?? p.title, description: p.seo.description ?? undefined };
+  const image = p.images[0];
+  return {
+    title: p.seo.title ?? p.title,
+    description: p.seo.description ?? undefined,
+    alternates: { canonical: `/products/${p.handle}` },
+    openGraph: {
+      type: "website",
+      title: p.title,
+      url: `/products/${p.handle}`,
+      ...(image ? { images: [{ url: image.url, alt: image.altText ?? p.title }] } : {}),
+    },
+  };
 }
 
 export default function ProductPage({ params }: PageProps<"/products/[handle]">) {
@@ -29,5 +42,13 @@ export default function ProductPage({ params }: PageProps<"/products/[handle]">)
 async function Product({ handle }: { handle: string }) {
   const result = await getProduct(handle);
   if (result.status !== "ok" || !result.data) notFound();
-  return <ProductDetails product={result.data} />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLd(productData(result.data, siteUrl())) }}
+      />
+      <ProductDetails product={result.data} />
+    </>
+  );
 }

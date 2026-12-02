@@ -7,6 +7,7 @@ import { CountrySelector } from "@/features/locale/country-selector";
 import { Suspense } from "react";
 import { bodyFont, displayFont } from "@/lib/fonts";
 import { brand } from "@/lib/brand";
+import { jsonLd, organizationData, websiteData } from "@/lib/seo/structured-data";
 import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
 
@@ -52,6 +53,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
         {children}
         <SiteFooter />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: jsonLd(organizationData(siteUrl())) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: jsonLd(websiteData(siteUrl())) }}
+        />
       </body>
     </html>
   );

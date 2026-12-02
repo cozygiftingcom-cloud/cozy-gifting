@@ -95,7 +95,7 @@ Status: ✅ done · 🔄 in progress · ⏳ blocked · ⬜ not started
 | Gift Magazine from the Shopify blog "magazine"               | Frontend | ✅     | Live queries; browser test              |
 | First magazine stories written in Shopify                    | Owner    | ⏳     | Shopify Admin → Content → Blog posts    |
 
-## Phase 8: Business and international (in progress)
+## Phase 8: Business and international (part 1 merged; owner steps pending)
 
 | Task                                                            | Owner    | Status | Verification                                  |
 | --------------------------------------------------------------- | -------- | ------ | --------------------------------------------- |
@@ -107,3 +107,14 @@ Status: ✅ done · 🔄 in progress · ⏳ blocked · ⬜ not started
 | Storefront API access restored (Shopify answered access denied) | Owner    | ⏳     | Shopify Admin → Headless → Storefront API     |
 | Payments: PayPal Business India application                     | Owner    | ⏳     | Owner applies in Shopify Settings → Payments  |
 | Supplier apps chosen per supplier                               | Owner    | ⏳     | No fabricated integrations                    |
+
+## Phase 9: Quality assurance (in progress)
+
+| Task                                                      | Owner    | Status | Verification                             |
+| --------------------------------------------------------- | -------- | ------ | ---------------------------------------- |
+| Accessibility scan of every page type (WCAG 2.2 AA)       | QA       | ✅     | `tests/e2e/accessibility.spec.ts`        |
+| Internal link check                                       | QA       | ✅     | `tests/e2e/links.spec.ts`                |
+| Lighthouse audit of key pages                             | QA       | ✅     | See `docs/QA_REPORT.md`                  |
+| Structured data for shop, site search and products        | Frontend | ✅     | Unit tests                               |
+| Branded error page when Shopify can't be reached          | Frontend | ✅     | Seen live during the access-denied issue |
+| Re-test with real products (bag, checkout, product pages) | QA       | ⏳     | Needs published products                 |
