@@ -1,0 +1,3 @@
+module.exports=[62822,54161,a=>{"use strict";a.i(40695);var b=a.i(87924);a.i(13762);var c=a.i(23177);let d={neutral:"bg-silver-30 text-navy",luxe:"bg-gold/20 text-navy ring-1 ring-gold",accent:"bg-blue/10 text-blue-strong"};a.s(["f",0,function({tone:a="neutral",className:e,...f}){return(0,b.jsx)("span",{className:(0,c.f)("inline-flex items-center rounded-full px-3 py-1 text-xs font-medium tracking-wider uppercase",d[a],e),...f})}],54161),a.i(26616),a.i(32324),a.s([],62822)}];
+
+//# sourceMappingURL=components_ui_index_ts_0hvz7x78j1806._.js.map
