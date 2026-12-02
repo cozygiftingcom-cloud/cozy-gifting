@@ -17,6 +17,19 @@ const sizeClasses: Record<ButtonSize, string> = {
   lg: "h-14 px-8 text-lg",
 };
 
+/** Button look for links styled as buttons (e.g. <Link className={buttonStyles()}>). */
+export function buttonStyles({
+  variant = "primary",
+  size = "md",
+}: { variant?: ButtonVariant; size?: ButtonSize } = {}) {
+  return cn(
+    "inline-flex items-center justify-center gap-2 rounded-full font-medium tracking-wide",
+    "ease-luxe transition-colors duration-200",
+    variantClasses[variant],
+    sizeClasses[size],
+  );
+}
+
 export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: ButtonVariant;
   size?: ButtonSize;
@@ -45,11 +58,8 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       disabled={disabled || loading}
       aria-busy={loading || undefined}
       className={cn(
-        "inline-flex items-center justify-center gap-2 rounded-full font-medium tracking-wide",
-        "ease-luxe transition-colors duration-200",
+        buttonStyles({ variant, size }),
         "disabled:cursor-not-allowed disabled:opacity-50",
-        variantClasses[variant],
-        sizeClasses[size],
         className,
       )}
       {...props}

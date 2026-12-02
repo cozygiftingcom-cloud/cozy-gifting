@@ -1,4 +1,7 @@
 import type { Metadata, Viewport } from "next";
+import { AnnouncementBar } from "@/components/layout/announcement-bar";
+import { SiteFooter } from "@/components/layout/site-footer";
+import { SiteHeader } from "@/components/layout/site-header";
 import { bodyFont, displayFont } from "@/lib/fonts";
 import { brand } from "@/lib/brand";
 import { siteUrl } from "@/lib/site-url";
@@ -31,7 +34,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
+        <AnnouncementBar message="Opening soon · Gifts for the USA, UK, Australia and Canada" />
+        <SiteHeader />
         {children}
+        <SiteFooter />
       </body>
     </html>
   );
