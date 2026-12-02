@@ -31,9 +31,8 @@
 
 ### One-time Cloudflare setup (needs the owner's Cloudflare account)
 
-1. Create the cache stores: `npx wrangler kv namespace create NEXT_INC_CACHE_KV` and
-   `npx wrangler d1 create cozy-gifting-tags`. Put the two ids they print into `wrangler.jsonc`
-   (replacing `REPLACE_WITH_KV_NAMESPACE_ID` and `REPLACE_WITH_D1_DATABASE_ID`). Ids are not secrets.
+1. Nothing to create by hand: the first deploy creates the Workers KV store and the D1 database named in
+   `wrangler.jsonc` (Wrangler's automatic provisioning). Their ids can be added to `wrangler.jsonc` afterwards.
 2. Set the variables from `docs/ENVIRONMENT_SETUP.md` in Cloudflare → Workers → cozy-gifting → Settings →
    Variables and secrets. Secret values are added as "Secret" there and never committed.
 3. Deploy either from GitHub with Workers Builds (Cloudflare dashboard → Workers → Connect to Git; build command
