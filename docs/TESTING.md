@@ -21,20 +21,23 @@ Rules:
 
 ## Results log
 
-| Date       | Run                        | Result                                   |
-| ---------- | -------------------------- | ---------------------------------------- |
-| 2026-12-02 | Unit (Vitest)              | 12 passed                                |
-| 2026-12-02 | Browser (desktop + mobile) | 9 passed, 1 skipped (keyboard on mobile) |
-| 2026-12-02 | Lint, typecheck, build     | Clean                                    |
-| 2026-12-02 | Phase 2 unit               | 12 passed                                |
-| 2026-12-02 | Phase 2 browser            | 22 passed, 4 skipped (device-specific)   |
-| 2026-12-02 | Phase 2 lint, types, build | Clean                                    |
-| 2026-12-02 | Phase 3 unit               | 15 passed                                |
-| 2026-12-02 | Phase 3 browser            | 38 passed, 4 skipped (device-specific)   |
-| 2026-12-02 | Phase 3 lint, types, build | Clean                                    |
-| 2026-12-02 | Phase 4 unit               | 20 passed                                |
-| 2026-12-02 | Phase 4 browser            | 38 passed, 4 skipped (device-specific)   |
-| 2026-12-02 | Phase 4 live store smoke   | Pages, bag, search, policies: OK         |
-| 2026-12-02 | Phase 5 unit               | 21 passed                                |
-| 2026-12-02 | Phase 5 browser            | 42 passed, 4 skipped (device-specific)   |
-| 2026-12-02 | Phase 5 live product query | 3D model fields accepted by Shopify      |
+| Date       | Run                        | Result                                       |
+| ---------- | -------------------------- | -------------------------------------------- |
+| 2026-12-02 | Unit (Vitest)              | 12 passed                                    |
+| 2026-12-02 | Browser (desktop + mobile) | 9 passed, 1 skipped (keyboard on mobile)     |
+| 2026-12-02 | Lint, typecheck, build     | Clean                                        |
+| 2026-12-02 | Phase 2 unit               | 12 passed                                    |
+| 2026-12-02 | Phase 2 browser            | 22 passed, 4 skipped (device-specific)       |
+| 2026-12-02 | Phase 2 lint, types, build | Clean                                        |
+| 2026-12-02 | Phase 3 unit               | 15 passed                                    |
+| 2026-12-02 | Phase 3 browser            | 38 passed, 4 skipped (device-specific)       |
+| 2026-12-02 | Phase 3 lint, types, build | Clean                                        |
+| 2026-12-02 | Phase 4 unit               | 20 passed                                    |
+| 2026-12-02 | Phase 4 browser            | 38 passed, 4 skipped (device-specific)       |
+| 2026-12-02 | Phase 4 live store smoke   | Pages, bag, search, policies: OK             |
+| 2026-12-02 | Phase 5 unit               | 21 passed                                    |
+| 2026-12-02 | Phase 5 browser            | 42 passed, 4 skipped (device-specific)       |
+| 2026-12-02 | Phase 5 live product query | 3D model fields accepted by Shopify          |
+| 2026-12-02 | Phase 6 unit               | 26 passed                                    |
+| 2026-12-02 | Phase 6 browser            | 50 passed, 4 skipped (device-specific)       |
+| 2026-12-02 | Phase 6 live smoke         | Suggestions, wishlist API, account links: OK |

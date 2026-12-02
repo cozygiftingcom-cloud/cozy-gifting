@@ -45,7 +45,7 @@ test.describe("site header and footer", () => {
     await page.goto("/");
     await page.getByRole("button", { name: "Search" }).click();
     const dialog = page.getByRole("dialog", { name: "Search" });
-    await expect(dialog.getByRole("searchbox")).toBeVisible();
+    await expect(dialog.getByRole("combobox", { name: "What are you looking for?" })).toBeVisible();
   });
 
   test("footer shows the policy links", async ({ page }) => {

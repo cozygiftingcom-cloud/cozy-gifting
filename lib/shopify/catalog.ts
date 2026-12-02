@@ -5,6 +5,9 @@ import {
   allProductsQuery,
   collectionQuery,
   pageQuery,
+  predictiveSearchQuery,
+  productsByIdQuery,
+  shopIdQuery,
   productQuery,
   searchQuery,
   shopPoliciesQuery,
@@ -15,8 +18,10 @@ import type {
   Policy,
   Product,
   ProductCard,
+  SearchSuggestions,
   ShopifyImage,
 } from "@/lib/shopify/types";
+import { pathForCollection } from "@/lib/collections";
 
 export type SortOption = "featured" | "newest" | "price-asc" | "price-desc";
 
@@ -120,6 +125,64 @@ export async function searchProducts(query: string): Promise<CatalogResult<Produ
       { query, first: 48 },
     );
     return data.search.nodes.filter((n): n is ProductCard => "handle" in n);
+  });
+}
+
+export async function getSearchSuggestions(query: string): Promise<CatalogResult<SearchSuggestions>> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("products");
+
+  return fromShopify(async () => {
+    const data = await storefrontFetch<{
+      predictiveSearch: {
+        queries: { text: string }[];
+        products: ProductCard[];
+        collections: { handle: string; title: string }[];
+      } | null;
+    }>(predictiveSearchQuery, { query, limit: 6 });
+    const result = data.predictiveSearch;
+    return {
+      queries: (result?.queries ?? []).map((q) => q.text).slice(0, 4),
+      products: (result?.products ?? []).slice(0, 6),
+      collections: (result?.collections ?? []).flatMap((c) => {
+        const path = pathForCollection(c.handle);
+        return path ? [{ title: c.title, path }] : [];
+      }),
+    };
+  });
+}
+
+/** Current Shopify data for saved products, in the order given. Missing products are dropped. */
+export async function getProductsById(ids: string[]): Promise<CatalogResult<ProductCard[]>> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("products");
+
+  return fromShopify(async () => {
+    if (!ids.length) return [];
+    const data = await storefrontFetch<{ nodes: (ProductCard | Record<string, never> | null)[] }>(
+      productsByIdQuery,
+      { ids },
+    );
+    return data.nodes.filter((n): n is ProductCard => !!n && "handle" in n);
+  });
+}
+
+/**
+ * Shopify's hosted customer accounts (sign-in by emailed code, orders, tracking, addresses).
+ * Shopify serves them at shopify.com/<shop id>/account until a custom account domain is set up.
+ */
+export async function getCustomerAccountUrl(): Promise<CatalogResult<string>> {
+  "use cache";
+  cacheLife("days");
+  cacheTag("shop");
+
+  return fromShopify(async () => {
+    const data = await storefrontFetch<{ shop: { id: string } }>(shopIdQuery, {});
+    const id = data.shop.id.split("/").pop();
+    if (!id || !/^\d+$/.test(id)) throw new Error("Unexpected shop id from Shopify");
+    return `https://shopify.com/${id}/account`;
   });
 }
 

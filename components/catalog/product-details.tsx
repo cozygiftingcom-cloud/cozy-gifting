@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ProductModel } from "@/components/catalog/product-model";
 import { VariantPicker } from "@/components/catalog/variant-picker";
+import { WishlistButton } from "@/features/wishlist/wishlist-button";
 import type { Product } from "@/lib/shopify/types";
 
 /** Product page body. All content (text, images, prices, stock) comes from Shopify. */
@@ -42,6 +43,9 @@ export function ProductDetails({ product, purchasable = true }: { product: Produ
           <h1 className="font-display text-navy text-3xl leading-tight sm:text-4xl">{product.title}</h1>
         </div>
         <VariantPicker product={product} purchasable={purchasable} />
+        {purchasable ? (
+          <WishlistButton productId={product.id} title={product.title} withLabel className="self-start" />
+        ) : null}
         {product.descriptionHtml ? (
           <div
             className="prose-cg border-border text-fg flex flex-col gap-3 border-t pt-6"
