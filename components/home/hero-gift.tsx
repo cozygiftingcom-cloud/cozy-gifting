@@ -43,8 +43,21 @@ export function HeroGift({ className }: { className?: string }) {
   useEffect(() => {
     // Reading browser capabilities is only possible after hydration.
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setMode(chooseMode());
     setLowPower(window.matchMedia("(max-width: 640px)").matches || (navigator.hardwareConcurrency ?? 8) <= 4);
+    // Fetch the 3D code only once the page has loaded and the browser is idle, so it never
+    // delays the first paint or typing on slow phones.
+    let idle: number | undefined;
+    const start = () => {
+      idle = window.requestIdleCallback
+        ? window.requestIdleCallback(() => setMode(chooseMode()), { timeout: 3000 })
+        : window.setTimeout(() => setMode(chooseMode()), 1500);
+    };
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
+    return () => {
+      window.removeEventListener("load", start);
+      if (idle !== undefined) (window.cancelIdleCallback ?? window.clearTimeout)(idle);
+    };
   }, []);
 
   useEffect(() => {

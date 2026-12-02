@@ -8,7 +8,7 @@ export type BadgeProps = HTMLAttributes<HTMLSpanElement> & {
 const tones = {
   neutral: "bg-silver-30 text-navy",
   luxe: "bg-gold/20 text-navy ring-1 ring-gold",
-  accent: "bg-blue/10 text-blue",
+  accent: "bg-blue/10 text-blue-strong",
 } as const;
 
 /** Small label, e.g. "New" or "Corporate". Never used for fabricated claims. */

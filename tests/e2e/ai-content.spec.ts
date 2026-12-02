@@ -4,6 +4,8 @@ import { expect, test } from "@playwright/test";
 test.describe("Gift Finder and Gift Magazine", () => {
   test("quiz finder keeps choices in a shareable URL and waits for the catalogue", async ({ page }) => {
     await page.goto("/gift-finder");
+    // Wait for the real form: choices made in the streaming placeholder would be replaced.
+    await expect(page.locator("form[action='/gift-finder']:not([aria-busy])")).toBeVisible();
     await page.getByRole("group", { name: "Who is it for?" }).getByText("For her").click();
     await page.getByRole("group", { name: "What's the occasion?" }).getByText("Birthday").click();
     await page.getByRole("group", { name: "Your budget" }).getByText("$25 to $50").click();
