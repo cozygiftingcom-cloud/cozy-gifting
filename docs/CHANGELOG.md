@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### Phase 5: 3D experience (2026-12-02)
+
+- 3D gift box in the homepage hero: it floats, follows the pointer slightly, and as you scroll (or tap it)
+  the bow loosens, the lid lifts and a warm light glows from inside.
+- The illustrated box shows instead for "reduce motion", data saver, low-memory devices and browsers without
+  WebGL; the 3D view loads after the page and pauses when scrolled away.
+- Product pages show a "View in 3D" viewer when a product has a 3D model uploaded in Shopify.
+
 ### Phase 4: Shopify connection (2026-12-02)
 
 - Site connected to the live Shopify store through the Headless channel; all queries verified against it.

@@ -11,6 +11,8 @@ Browser tests run against a production build on two profiles: desktop Chrome and
 Run `npm run build` first. Browser tests cover the "store not connected" state, as in CI; in the cloud
 container, build with the Shopify variables unset (`env -u SHOPIFY_STORE_DOMAIN -u SHOPIFY_STOREFRONT_PRIVATE_TOKEN npm run build`).
 
+The 3D hero tests launch Chromium with a software WebGL renderer (`--use-angle=swiftshader`).
+
 Rules:
 
 - A feature is complete only when it works, is responsive, handles errors, is tested and is documented.
@@ -33,3 +35,6 @@ Rules:
 | 2026-12-02 | Phase 4 unit               | 20 passed                                |
 | 2026-12-02 | Phase 4 browser            | 38 passed, 4 skipped (device-specific)   |
 | 2026-12-02 | Phase 4 live store smoke   | Pages, bag, search, policies: OK         |
+| 2026-12-02 | Phase 5 unit               | 21 passed                                |
+| 2026-12-02 | Phase 5 browser            | 42 passed, 4 skipped (device-specific)   |
+| 2026-12-02 | Phase 5 live product query | 3D model fields accepted by Shopify      |

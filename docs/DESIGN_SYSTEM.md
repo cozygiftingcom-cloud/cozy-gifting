@@ -77,5 +77,18 @@ not shrunk from desktop.
 
 Product page layout preview (fictional sample, not indexed): `/design-system/product`.
 
+## 3D (Phase 5)
+
+| Component          | File                                      | Notes                                                                             |
+| ------------------ | ----------------------------------------- | --------------------------------------------------------------------------------- |
+| `HeroGift`         | `components/home/hero-gift.tsx`           | picks 3D or the illustrated box; scroll or tap opens the gift                     |
+| `GiftBoxScene`     | `components/three/gift-box-scene.tsx`     | procedural box (no model download): navy box, champagne ribbon, warm interior     |
+| `ProductModel`     | `components/catalog/product-model.tsx`    | "View in 3D" panel; loads nothing until pressed; friendly error and no-WebGL text |
+| `ModelViewerScene` | `components/three/model-viewer-scene.tsx` | GLB from Shopify, auto-fit, drag to turn, pinch to zoom, slow spin until touched  |
+
+Motion rules: the 3D hero never shows for "reduce motion", data saver, very low-memory devices or browsers
+without WebGL; phones and 4-core devices get fewer sparkles and a lower pixel ratio. The canvas is
+decorative (`aria-hidden`); the product viewer has an accessible label from the model's alt text.
+
 Honest states: product grid is a labelled layout preview, reviews show "no reviews yet", newsletter and currency
 selector are disabled until their phases, and unbuilt pages show a friendly not-found page.

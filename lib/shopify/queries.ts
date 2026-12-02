@@ -85,6 +85,20 @@ export const productQuery = /* GraphQL */ `
           ...ImageFields
         }
       }
+      media(first: 10) {
+        nodes {
+          ... on Model3d {
+            alt
+            sources {
+              url
+              mimeType
+            }
+            previewImage {
+              ...ImageFields
+            }
+          }
+        }
+      }
       options {
         name
         optionValues {

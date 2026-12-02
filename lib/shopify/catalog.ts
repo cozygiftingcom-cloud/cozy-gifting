@@ -69,8 +69,17 @@ export async function getCollection(
   });
 }
 
-type RawProduct = Omit<Product, "images" | "options" | "variants"> & {
+type RawModelSource = { url: string; mimeType: string };
+type RawMedia = {
+  alt?: string | null;
+  sources?: RawModelSource[];
+  previewImage?: ShopifyImage | null;
+};
+
+type RawProduct = Omit<Product, "images" | "models" | "options" | "variants"> & {
   images: { nodes: ShopifyImage[] };
+  /** Optional so older cached payloads without media still normalise. */
+  media?: { nodes: RawMedia[] };
   options: { name: string; optionValues: { name: string }[] }[];
   variants: { nodes: Product["variants"] };
 };
@@ -79,6 +88,11 @@ export function normaliseProduct(raw: RawProduct): Product {
   return {
     ...raw,
     images: raw.images.nodes,
+    models: (raw.media?.nodes ?? []).flatMap((m) => {
+      // Only binary glTF: it's one file and three.js loads it directly.
+      const glb = m.sources?.find((src) => src.mimeType === "model/gltf-binary");
+      return glb ? [{ url: glb.url, alt: m.alt ?? null, previewImage: m.previewImage ?? null }] : [];
+    }),
     options: raw.options.map((o) => ({ name: o.name, values: o.optionValues.map((v) => v.name) })),
     variants: raw.variants.nodes,
   };

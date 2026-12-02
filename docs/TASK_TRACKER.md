@@ -62,4 +62,15 @@ Status: ✅ done · 🔄 in progress · ⏳ blocked · ⬜ not started
 | Products added in Shopify           | Owner       | ⏳     | Needed to test add-to-bag end to end      |
 | Webhooks registered                 | Owner       | ⏳     | Needs public site URL (Phase 10)          |
 
-## Next: Phase 5 (3D experience)
+## Phase 5: 3D experience
+
+| Task                                                                           | Role     | Status | Test                                      |
+| ------------------------------------------------------------------------------ | -------- | ------ | ----------------------------------------- |
+| three.js + React Three Fiber, loaded lazily                                    | Frontend | ✅     | Not in the home page's initial HTML       |
+| 3D gift box hero (float, ribbon loosens, lid opens)                            | Frontend | ✅     | Browser test with WebGL; screenshots      |
+| Fallback to illustrated box (reduced motion, data saver, low memory, no WebGL) | Frontend | ✅     | Browser test (reduced motion)             |
+| Canvas removed when the hero is offscreen                                      | Frontend | ✅     | Browser test                              |
+| 3D product viewer for Shopify 3D models (GLB)                                  | Frontend | ✅     | Unit test; manual check with a test cube  |
+| 3D models uploaded to products                                                 | Owner    | ⏳     | Optional: Shopify Admin > product > Media |
+
+## Next: Phase 6 (AI Gift Assistant and discovery)
