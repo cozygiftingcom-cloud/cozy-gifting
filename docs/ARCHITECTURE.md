@@ -28,21 +28,24 @@ Server routes (secrets live here) ───► Shopify Admin API (orders, return
 
 ## Decisions log
 
-| Date       | Decision                                                                                  | Why                                                                      |
-| ---------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| 2026-12-02 | Headless Next.js storefront over a Shopify theme                                          | The 3D gift-world experience is not practical inside a theme             |
-| 2026-12-02 | Next.js 16 App Router with Cache Components                                               | Current stable release; static pages by default, streaming for live data |
-| 2026-12-02 | Tailwind CSS v4 with CSS-variable design tokens (`styles/tokens.css`)                     | One token source for CSS, Tailwind and 3D materials                      |
-| 2026-12-02 | GSAP for scroll/timeline animation; Framer Motion only for small UI transitions           | Avoid two libraries doing the same job                                   |
-| 2026-12-02 | Provisional fonts: Fraunces (display) and Inter (body), self-hosted via `next/font`       | Free, fast, no requests to Google from shoppers; final pick in Phase 2   |
-| 2026-12-02 | Vitest (unit) + Playwright (browser, desktop and mobile)                                  | Fast logic tests plus real-browser checks                                |
-| 2026-12-02 | Checkout charges in one currency (USD); other currencies are display-only until confirmed | Shopify Payments is not available to India-registered businesses         |
-| 2026-12-02 | Catalogue reads return a "not-connected" status instead of throwing or faking data        | Pages stay honest before Shopify is linked                               |
-| 2026-12-02 | `proxy.ts` returns 404 for unknown collection, occasion, recipient and policy slugs       | Streamed pages can't change status after they start; avoids soft 404s    |
-| 2026-12-02 | Policy text lives in Shopify (built-in policies + Pages)                                  | Owner edits legal text in Shopify Admin; the site never invents it       |
-| 2026-12-02 | Cart in Shopify's Cart API, id in an httpOnly cookie; checkout on Shopify's checkout      | No card data on our servers; Shopify handles tax, shipping and payment   |
-| 2026-12-02 | Webhook route verifies HMAC, then refreshes cache tags                                    | Catalogue changes appear within seconds without rebuilding               |
-| 2026-12-02 | Store currency USD (owner decision)                                                       | Single checkout currency for US/UK/AU/CA buyers without Shopify Payments |
-| 2026-12-02 | 3D with three.js + React Three Fiber, procedural hero box, lazily loaded with fallbacks   | No model download for the hero; the page works fully without 3D          |
-| 2026-12-02 | Product 3D models come from Shopify media (GLB), viewed with three.js's own loader        | Owner uploads models in Shopify Admin; no extra paid service or library  |
-| 2026-12-02 | GSAP not added yet: the hero animation runs in the 3D render loop                         | Fewer downloads; add GSAP only when a page needs timeline animation      |
+| Date       | Decision                                                                                    | Why                                                                         |
+| ---------- | ------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| 2026-12-02 | Headless Next.js storefront over a Shopify theme                                            | The 3D gift-world experience is not practical inside a theme                |
+| 2026-12-02 | Next.js 16 App Router with Cache Components                                                 | Current stable release; static pages by default, streaming for live data    |
+| 2026-12-02 | Tailwind CSS v4 with CSS-variable design tokens (`styles/tokens.css`)                       | One token source for CSS, Tailwind and 3D materials                         |
+| 2026-12-02 | GSAP for scroll/timeline animation; Framer Motion only for small UI transitions             | Avoid two libraries doing the same job                                      |
+| 2026-12-02 | Provisional fonts: Fraunces (display) and Inter (body), self-hosted via `next/font`         | Free, fast, no requests to Google from shoppers; final pick in Phase 2      |
+| 2026-12-02 | Vitest (unit) + Playwright (browser, desktop and mobile)                                    | Fast logic tests plus real-browser checks                                   |
+| 2026-12-02 | Checkout charges in one currency (USD); other currencies are display-only until confirmed   | Shopify Payments is not available to India-registered businesses            |
+| 2026-12-02 | Catalogue reads return a "not-connected" status instead of throwing or faking data          | Pages stay honest before Shopify is linked                                  |
+| 2026-12-02 | `proxy.ts` returns 404 for unknown collection, occasion, recipient and policy slugs         | Streamed pages can't change status after they start; avoids soft 404s       |
+| 2026-12-02 | Policy text lives in Shopify (built-in policies + Pages)                                    | Owner edits legal text in Shopify Admin; the site never invents it          |
+| 2026-12-02 | Cart in Shopify's Cart API, id in an httpOnly cookie; checkout on Shopify's checkout        | No card data on our servers; Shopify handles tax, shipping and payment      |
+| 2026-12-02 | Webhook route verifies HMAC, then refreshes cache tags                                      | Catalogue changes appear within seconds without rebuilding                  |
+| 2026-12-02 | Store currency USD (owner decision)                                                         | Single checkout currency for US/UK/AU/CA buyers without Shopify Payments    |
+| 2026-12-02 | 3D with three.js + React Three Fiber, procedural hero box, lazily loaded with fallbacks     | No model download for the hero; the page works fully without 3D             |
+| 2026-12-02 | Product 3D models come from Shopify media (GLB), viewed with three.js's own loader          | Owner uploads models in Shopify Admin; no extra paid service or library     |
+| 2026-12-02 | Wishlist stored in the browser as product ids; details re-read from Shopify                 | Works without an account, never shows stale prices; account sync later      |
+| 2026-12-02 | Accounts and order tracking use Shopify's hosted customer accounts                          | No passwords or order data on our servers; free; live tracking from Shopify |
+| 2026-12-02 | Search suggestions through a cached `/api/search/suggest` route (Shopify predictive search) | Token stays on the server; results cached for a minute                      |
+| 2026-12-02 | GSAP not added yet: the hero animation runs in the 3D render loop                           | Fewer downloads; add GSAP only when a page needs timeline animation         |

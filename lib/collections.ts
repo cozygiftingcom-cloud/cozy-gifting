@@ -52,3 +52,11 @@ export const recipientListings: Listing[] = recipients.map((r) => ({
 export function findListing(list: Listing[], slug: string) {
   return list.find((l) => l.slug === slug);
 }
+
+/** Site path for a Shopify collection handle, or null when no listing page reads that collection. */
+export function pathForCollection(shopifyHandle: string): string | null {
+  const listing = [...categoryListings, ...occasionListings, ...recipientListings].find(
+    (l) => l.shopifyHandle === shopifyHandle,
+  );
+  return listing?.path ?? null;
+}

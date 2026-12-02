@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
-import { ComingSoonPage } from "@/components/layout/coming-soon";
+import { Container } from "@/components/layout/container";
+import { PageHeader } from "@/components/layout/page-header";
+import { WishlistView } from "@/features/wishlist/wishlist-view";
 
 export const metadata: Metadata = { title: "Wishlist", robots: { index: false } };
 
 export default function WishlistPage() {
   return (
-    <ComingSoonPage
-      title="Your wishlist"
-      intro="Save gifts you love and share gift lists with family and friends."
-      status="Wishlists open with customer accounts."
-    />
+    <main id="main" className="flex-1">
+      <PageHeader title="Your wishlist" intro="Gifts you've saved on this device." />
+      <Container className="py-12">
+        <WishlistView />
+      </Container>
+    </main>
   );
 }

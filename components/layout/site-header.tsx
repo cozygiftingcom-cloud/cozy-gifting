@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import { Logo } from "@/components/brand/logo";
 import { MegaMenu, MegaMenuLink } from "@/components/layout/mega-menu";
+import { SearchBox } from "@/components/search/search-box";
 import { Drawer } from "@/components/ui/drawer";
 import {
   BagIcon,
@@ -131,21 +132,7 @@ export function SiteHeader({ bagCount }: { bagCount?: ReactNode }) {
       </Drawer>
 
       <Drawer open={panel === "search"} onClose={close} title="Search">
-        <form action="/search" role="search" className="flex flex-col gap-3">
-          <label htmlFor="site-search" className="text-sm font-medium">
-            What are you looking for?
-          </label>
-          <input
-            id="site-search"
-            name="q"
-            type="search"
-            placeholder="Try “anniversary gift for her”"
-            className="border-silver bg-bg-elevated h-12 rounded-md border px-4"
-          />
-          <p className="text-fg-muted text-sm">
-            Search results come from the live catalogue once the store is connected.
-          </p>
-        </form>
+        <SearchBox onNavigate={close} />
       </Drawer>
     </header>
   );

@@ -59,6 +59,45 @@ export const allProductsQuery = /* GraphQL */ `
   ${productCard}
 `;
 
+/** Suggestions while the shopper types. Shopify ranks results and ignores unpublished products. */
+export const predictiveSearchQuery = /* GraphQL */ `
+  query PredictiveSearch($query: String!, $limit: Int!) {
+    predictiveSearch(query: $query, limit: $limit, types: [QUERY, PRODUCT, COLLECTION]) {
+      queries {
+        text
+      }
+      products {
+        ...ProductCardFields
+      }
+      collections {
+        handle
+        title
+      }
+    }
+  }
+  ${productCard}
+`;
+
+/** Products by id, for the wishlist. Unpublished or deleted products come back as null. */
+export const productsByIdQuery = /* GraphQL */ `
+  query ProductsById($ids: [ID!]!) {
+    nodes(ids: $ids) {
+      ... on Product {
+        ...ProductCardFields
+      }
+    }
+  }
+  ${productCard}
+`;
+
+export const shopIdQuery = /* GraphQL */ `
+  query ShopId {
+    shop {
+      id
+    }
+  }
+`;
+
 export const searchQuery = /* GraphQL */ `
   query Search($query: String!, $first: Int!) {
     search(query: $query, first: $first, types: [PRODUCT]) {

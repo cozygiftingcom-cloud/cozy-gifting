@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Phase 6: Customer features (2026-12-02)
+
+- Search suggestions as you type in the header search: matching searches, collections and gifts from Shopify.
+- Wishlist: a heart on product cards and pages saves gifts on the shopper's device; the wishlist page shows
+  current prices and stock from Shopify.
+- Account and order tracking pages sign shoppers in to Shopify's customer accounts (one-time email code).
+
 ### Phase 5: 3D experience (2026-12-02)
 
 - 3D gift box in the homepage hero: it floats, follows the pointer slightly, and as you scroll (or tap it)

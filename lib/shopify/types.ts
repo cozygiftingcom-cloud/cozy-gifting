@@ -61,3 +61,10 @@ export type Policy = { title: string; body: string };
  * isn't linked yet, so pages show an honest empty state instead of invented products.
  */
 export type CatalogResult<T> = { status: "ok"; data: T } | { status: "not-connected" };
+
+/** Search-as-you-type results. Collections are only those with a page on this site. */
+export type SearchSuggestions = {
+  queries: string[];
+  products: ProductCard[];
+  collections: { title: string; path: string }[];
+};

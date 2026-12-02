@@ -2,9 +2,19 @@ import Image from "next/image";
 import Link from "next/link";
 import { Price } from "@/components/catalog/price";
 import { Badge } from "@/components/ui";
+import { WishlistButton } from "@/features/wishlist/wishlist-button";
 import type { ProductCard as ProductCardData } from "@/lib/shopify/types";
 
 export function ProductCard({ product }: { product: ProductCardData }) {
+  return (
+    <div className="relative">
+      <ProductCardLink product={product} />
+      <WishlistButton productId={product.id} title={product.title} className="absolute top-3 right-3" />
+    </div>
+  );
+}
+
+function ProductCardLink({ product }: { product: ProductCardData }) {
   return (
     <Link href={`/products/${product.handle}`} className="group flex flex-col gap-3">
       <div className="bg-ivory relative aspect-[4/5] overflow-hidden rounded-lg">

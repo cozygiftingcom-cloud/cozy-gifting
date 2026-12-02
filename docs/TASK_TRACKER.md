@@ -73,4 +73,15 @@ Status: ✅ done · 🔄 in progress · ⏳ blocked · ⬜ not started
 | 3D product viewer for Shopify 3D models (GLB)                                  | Frontend | ✅     | Unit test; manual check with a test cube  |
 | 3D models uploaded to products                                                 | Owner    | ⏳     | Optional: Shopify Admin > product > Media |
 
-## Next: Phase 6 (AI Gift Assistant and discovery)
+## Phase 6: Customer features
+
+| Task                                               | Role         | Status | Test                                   |
+| -------------------------------------------------- | ------------ | ------ | -------------------------------------- |
+| Search suggestions as you type (predictive search) | Frontend/API | ✅     | Live query; browser test               |
+| Wishlist on this device, prices read from Shopify  | Frontend     | ✅     | Unit tests; browser tests              |
+| Account sign-in via Shopify customer accounts      | Frontend     | ✅     | Live link built from shop id           |
+| Order tracking via Shopify customer accounts       | Frontend     | ✅     | Live link; browser test                |
+| Account link opens the store's sign-in page        | Owner        | ⏳     | Owner clicks "Sign in" once to confirm |
+| Reviews app (e.g. Judge.me free plan)              | Owner        | ⏳     | Decide; reviews only from real buyers  |
+
+## Next: Phase 7 (AI and content; owner approves any paid AI)
